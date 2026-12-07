@@ -1,1 +1,2 @@
-https://pdfwithoutupload.com/* https://docuworko.online/:splat 301!
+# Legacy-domain redirects must be configured as a Cloudflare Redirect Rule for Workers.
+# Workers Static Assets accepts only relative redirect targets in this file.
