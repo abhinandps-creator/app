@@ -18,7 +18,7 @@ fi
 
 for archive in "${archives[@]}"; do
   case "$archive" in
-    guides.zip) destination="." ;;
+    guides.zip) destination="guides" ;;
     assets.zip) destination="assets" ;;
     *) destination="${archive%.zip}" ;;
   esac
