@@ -1,0 +1,12 @@
+# Upload only the built website, not release archives or repository tooling.
+*.zip
+scripts/
+.git/
+.github/
+README.md
+CLOUDFLARE-DEPLOY.txt
+site-pages.txt
+gitignore
+_headers.txt
+_redirects.txt
+wrangler.toml
