@@ -1,1 +1,23 @@
-{"name":"DocuWorko","short_name":"DocuWorko","start_url":"/","display":"standalone","background_color":"#f7f9fb","theme_color":"#10243a","icons":[{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "DocuWorko — Free PDF Tools",
+  "short_name": "DocuWorko",
+  "description": "Free online PDF tools to edit, convert, merge, organize, sign and protect documents privately in your browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fb",
+  "theme_color": "#10243a",
+  "categories": [
+    "productivity",
+    "utilities",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
