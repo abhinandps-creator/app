@@ -1,11 +1,11 @@
-DOCUWORKO — CLOUDFLARE PAGES + GITHUB RELEASE
+DOCUWORKO — CLOUDFLARE WORKERS STATIC ASSETS + GITHUB RELEASE
 
 PROJECT TYPE
 - Static HTML/CSS/JavaScript site; a small Node-free shell build script extracts the included ZIP page packages before deployment.
 - PDF operations are performed in the visitor's browser.
 - No API key, AI token, database, Node install, or paid backend is required for the included tools.
 
-RECOMMENDED: GITHUB-INTEGRATED CLOUDFLARE PAGES
+GITHUB-INTEGRATED CLOUDFLARE WORKERS BUILDS
 1. Create a new GitHub repository named docuworko (or choose your preferred name). Keep it empty when creating it; do not add a README or .gitignore there because this release already contains them.
 2. Keep index.html, all release ZIP packages, scripts/build.sh, _headers, _redirects, robots.txt, and sitemap.xml in the repository root. The build script extracts the packaged page folders and shared assets during deployment.
 3. In the extracted folder, run:
@@ -15,21 +15,22 @@ RECOMMENDED: GITHUB-INTEGRATED CLOUDFLARE PAGES
      git commit -m "Initial DocuWorko release"
      git remote add origin https://github.com/YOUR_GITHUB_USERNAME/docuworko.git
      git push -u origin main
-4. In Cloudflare, open Workers & Pages > Create application > Pages > Connect to Git.
-5. Authorize GitHub, select the docuworko repository, and create a Pages project named docuworko.
+4. In Cloudflare, open Workers & Pages and create/connect a Worker using GitHub Builds (Static Assets).
+5. Authorize GitHub and select the `abhinandps-creator/app` repository for the `docuworko` Worker.
 6. Set Production branch to: main
 7. Set Framework preset to: None
-8. Set Build command to: bash scripts/build.sh
-9. Set Build output directory to: .
-10. Start deployment. Cloudflare should find the top-level index.html and publish the static site.
-11. Test the assigned https://docuworko.pages.dev address, then add docuworko.com under Custom domains and complete Cloudflare's DNS steps.
+8. Set Build command to: `bash scripts/build.sh`.
+9. Set Deploy command to: `npx wrangler deploy`.
+9. 10. Set the static assets output directory to: `.` (repository root).
+11. Start deployment. The build command must extract and validate the ZIP page packages before Wrangler deploys the static assets.
+12. Test the Worker preview URL, then confirm `docuworko.online` is attached to the Worker under Custom Domains.
 
-IMPORTANT PROJECT CHOICE
-Choose Git integration at project creation. Cloudflare documents that a Pages Direct Upload project cannot later be switched to Git integration; a separate Git-integrated project would be needed. With Git integration, pushes to the production branch deploy automatically and other branches can receive preview deployments.
+REDIRECTS
+Workers Static Assets only accepts relative destination URLs in `_redirects`. Do not put an absolute URL such as `https://docuworko.online/...` there. Cross-domain redirects must be created in Cloudflare dashboard > Rules > Redirect Rules. The repository `_redirects` file contains comments only to avoid the Workers API validation error.
 
 RELEASE CHECKS
 - Verify the homepage, each tool, About, Contact, Privacy, Terms, Guides, sitemap.xml, robots.txt, and 404.html after deployment.
-- Confirm https://docuworko.com is the canonical domain before submitting the sitemap to Search Console or Bing Webmaster Tools.
+- Confirm https://docuworko.online is the canonical domain before submitting the sitemap to Search Console or Bing Webmaster Tools.
 - Confirm the email address on the Contact and Privacy pages is monitored.
 - Run real sample PDFs through every tool on desktop and mobile; review output files before relying on them.
 - PDF to Word extracts text and may not preserve layout; PDF to Excel uses heuristic table extraction; PDF to PowerPoint creates image-based slides; Ask Your PDF searches local passages and is not generative AI.
