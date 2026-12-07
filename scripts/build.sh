@@ -53,6 +53,7 @@ for archive in "${archives[@]}"; do
   esac
 
   echo "Extracting $archive -> $destination/"
+  rm -rf "$destination"
   mkdir -p "$destination"
   unzip -oq "$archive" -d "$destination"
 done
