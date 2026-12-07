@@ -48,7 +48,20 @@ for (const file of htmlFiles) {
     try { url = new URL(value, baseUrl); }
     catch { errors.push(relative + ": invalid URL " + value); continue; }
     if (url.origin !== siteOrigin) continue;
-    if (!resolveAsset(url.pathname)) errors.push(relative + ": missing local target " + url.pathname);
+    const target = resolveAsset(url.pathname);
+    if (!target) {
+      errors.push(relative + ": missing local target " + url.pathname);
+      continue;
+    }
+    if (url.hash) {
+      let fragment;
+      try { fragment = decodeURIComponent(url.hash.slice(1)); }
+      catch { errors.push(relative + ": invalid URL fragment " + url.hash); continue; }
+      const targetSource = fs.readFileSync(target, "utf8");
+      const hasFragment = [...targetSource.matchAll(/\b(?:id|name)\s*=\s*(["\x27])(.*?)\1/gi)]
+        .some(attribute => attribute[2] === fragment);
+      if (!hasFragment) errors.push(relative + ": missing fragment " + url.hash + " in " + path.relative(root, target).split(path.sep).join("/"));
+    }
   }
 }
 
