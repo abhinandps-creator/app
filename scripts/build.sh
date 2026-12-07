@@ -58,6 +58,9 @@ for archive in "${archives[@]}"; do
   unzip -oq "$archive" -d "$destination"
 done
 
+# Publish the Edit PDF route as a direct entry to the working in-browser editor.
+cp "edit-pdf-online-redirect.html" "edit-pdf-online/index.html"
+
 # Keep page-level canonical and Open Graph URLs aligned with production.
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
   -e 's#https://docuworko[.]com#https://docuworko.online#g' \
@@ -83,7 +86,7 @@ if [[ ! -s "assets/docuworko-tools.js" || ! -s "assets/docuworko-tools.css" ]]; 
   exit 1
 fi
 
-required_root_files=(index.html 404.html favicon.svg og-image.png robots.txt sitemap.xml llms.txt site.webmanifest sw.js _headers .assetsignore)
+required_root_files=(edit-pdf-online-redirect.html index.html 404.html favicon.svg og-image.png robots.txt sitemap.xml llms.txt site.webmanifest sw.js _headers .assetsignore)
 for file in "${required_root_files[@]}"; do
   if [[ ! -s "$file" ]]; then
     echo "ERROR: Missing required root website file: $file"
