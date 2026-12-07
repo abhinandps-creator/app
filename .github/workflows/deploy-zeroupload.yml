@@ -1,0 +1,25 @@
+name: Deploy ZeroUpload to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "zeroupload/**"
+      - ".github/workflows/deploy-zeroupload.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Deploy static assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: "zeroupload"
+          command: deploy
