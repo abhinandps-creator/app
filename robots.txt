@@ -39,4 +39,4 @@ Disallow: /
 User-agent: ClaudeBot
 Disallow: /
 
-Sitemap: https://docuworko.com/sitemap.xml
+Sitemap: https://docuworko.online/sitemap.xml

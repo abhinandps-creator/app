@@ -11,11 +11,11 @@ This repository is a plain static HTML site. In Cloudflare Pages, choose **Conne
 | Project name | `docuworko` |
 | Production branch | `main` |
 | Framework preset | `None` |
-| Build command | `exit 0` (or leave blank) |
+| Build command | `bash scripts/build.sh` |
 | Build output directory | `.` |
 | Root directory | `/` (repository root) |
 
-The root directory must contain `index.html`, `assets/`, `_headers`, `_redirects`, `robots.txt`, and `sitemap.xml`. See [CLOUDFLARE-DEPLOY.txt](CLOUDFLARE-DEPLOY.txt) for the full walkthrough. Cloudflare documents that a Pages Direct Upload project cannot later be switched to Git integration; create the project with Git integration from the start.
+The root directory must contain `index.html`, the release ZIP packages, `scripts/build.sh`, `_headers`, `_redirects`, `robots.txt`, and `sitemap.xml`. The build script validates and extracts all packaged pages and assets before deployment. See [CLOUDFLARE-DEPLOY.txt](CLOUDFLARE-DEPLOY.txt) for the full walkthrough. Cloudflare documents that a Pages Direct Upload project cannot later be switched to Git integration; create the project with Git integration from the start.
 
 ## Push this project to a new GitHub repository
 
