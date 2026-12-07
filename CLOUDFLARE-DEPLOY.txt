@@ -1,0 +1,41 @@
+DOCUWORKO — CLOUDFLARE PAGES + GITHUB RELEASE
+
+PROJECT TYPE
+- Static HTML/CSS/JavaScript site; there is no server-side app or build step.
+- PDF operations are performed in the visitor's browser.
+- No API key, AI token, database, Node install, or paid backend is required for the included tools.
+
+RECOMMENDED: GITHUB-INTEGRATED CLOUDFLARE PAGES
+1. Create a new GitHub repository named docuworko (or choose your preferred name). Keep it empty when creating it; do not add a README or .gitignore there because this release already contains them.
+2. Extract this release ZIP. The repository root must contain index.html, assets/, _headers, _redirects, robots.txt, sitemap.xml, and the tool folders. Do not upload the ZIP as a single file.
+3. In the extracted folder, run:
+     git init
+     git branch -M main
+     git add .
+     git commit -m "Initial DocuWorko release"
+     git remote add origin https://github.com/YOUR_GITHUB_USERNAME/docuworko.git
+     git push -u origin main
+4. In Cloudflare, open Workers & Pages > Create application > Pages > Connect to Git.
+5. Authorize GitHub, select the docuworko repository, and create a Pages project named docuworko.
+6. Set Production branch to: main
+7. Set Framework preset to: None
+8. Set Build command to: exit 0 (or leave it blank if the interface permits)
+9. Set Build output directory to: .
+10. Start deployment. Cloudflare should find the top-level index.html and publish the static site.
+11. Test the assigned https://docuworko.pages.dev address, then add docuworko.com under Custom domains and complete Cloudflare's DNS steps.
+
+IMPORTANT PROJECT CHOICE
+Choose Git integration at project creation. Cloudflare documents that a Pages Direct Upload project cannot later be switched to Git integration; a separate Git-integrated project would be needed. With Git integration, pushes to the production branch deploy automatically and other branches can receive preview deployments.
+
+RELEASE CHECKS
+- Verify the homepage, each tool, About, Contact, Privacy, Terms, Guides, sitemap.xml, robots.txt, and 404.html after deployment.
+- Confirm https://docuworko.com is the canonical domain before submitting the sitemap to Search Console or Bing Webmaster Tools.
+- Confirm the email address on the Contact and Privacy pages is monitored.
+- Run real sample PDFs through every tool on desktop and mobile; review output files before relying on them.
+- PDF to Word extracts text and may not preserve layout; PDF to Excel uses heuristic table extraction; PDF to PowerPoint creates image-based slides; Ask Your PDF searches local passages and is not generative AI.
+- Compression and redaction have limitations: compression is lossy/rasterized and redaction output is rasterized. Inspect the result before sharing.
+- Local processing does not by itself establish HIPAA, GDPR, or other regulatory compliance.
+- No search ranking, traffic volume, or AdSense approval is guaranteed.
+
+PRIVACY
+Selected document files are processed in the visitor's browser and are not sent to a DocuWorko PDF-processing server. The site loads libraries and OCR language data from third-party CDNs; these providers may receive ordinary network metadata such as IP address. The site does not guarantee offline operation.

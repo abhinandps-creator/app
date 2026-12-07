@@ -1,0 +1,71 @@
+# DocuWorko
+
+> DocuWorko is a browser-based PDF toolkit. Document contents are processed in the visitor's browser and are not sent to the site's own PDF-processing server. Application libraries and OCR language data are loaded from public CDNs, which receive ordinary network metadata. The site does not guarantee offline operation.
+
+## Product
+- Name: DocuWorko
+- Website: https://docuworko.com/
+- Creator attribution: Abhinand PS — AI Expert and Software Developer, in love with technology.
+- Audience: People who need common PDF operations in a browser and prefer not to upload document contents to a PDF-processing service.
+
+## Available tools
+- Split PDF: https://docuworko.com/split-pdf/
+- Delete PDF pages: https://docuworko.com/delete-pdf-pages/
+- Compress PDF: https://docuworko.com/compress-pdf/
+- PDF to JPG: https://docuworko.com/pdf-to-jpg/
+- JPG to PDF: https://docuworko.com/jpg-to-pdf/
+- Merge PDF: https://docuworko.com/merge-pdf/
+- Redact PDF: https://docuworko.com/redact-pdf/
+- Fill PDF forms: https://docuworko.com/fill-pdf-form/
+- Sign PDF: https://docuworko.com/sign-pdf/
+- Password protect PDF: https://docuworko.com/protect-pdf/
+- Unlock PDF with the correct password and authorization: https://docuworko.com/unlock-pdf/
+- OCR scanned PDF to TXT: https://docuworko.com/ocr-pdf/
+
+## Important limitations
+- Compression is lossy and rasterizes pages; searchable text, links, forms and vector content are not preserved. Some files may become larger.
+- Redaction exports rasterized pages. Users must inspect every page and should not treat this as a certified forensic redaction service.
+- Fill & Sign exports flattened pages. A drawn signature is not a certificate-based digital signature.
+- OCR currently exports plain text (TXT), not a searchable PDF. Supported languages: English, Hindi, Malayalam and Tamil.
+- Libraries and OCR language data load from public CDNs. The site does not guarantee offline use.
+- Local processing alone does not establish HIPAA, GDPR or other regulatory compliance.
+
+## Guides
+- https://docuworko.com/guides/
+- https://docuworko.com/guides/split-a-pdf-by-page-ranges/
+- https://docuworko.com/guides/delete-pages-from-a-pdf/
+- https://docuworko.com/guides/compress-a-pdf-without-losing-original/
+- https://docuworko.com/guides/convert-pdf-pages-to-jpg/
+- https://docuworko.com/guides/convert-jpg-images-to-pdf/
+- https://docuworko.com/guides/redact-sensitive-information-in-a-pdf/
+- https://docuworko.com/guides/ocr-a-scanned-pdf/
+- https://docuworko.com/guides/password-protect-a-pdf/
+- https://docuworko.com/guides/unlock-a-pdf-with-a-password/
+- https://docuworko.com/guides/fill-and-sign-a-pdf/
+- https://docuworko.com/guides/merge-pdf-files/
+
+## Policy and discovery
+- Privacy policy: https://docuworko.com/privacy/
+- About: https://docuworko.com/about/
+- Sitemap: https://docuworko.com/sitemap.xml
+- Robots: https://docuworko.com/robots.txt
+
+PDF Organizer & Studio: https://docuworko.com/pdf-organizer/
+Guide: https://docuworko.com/guides/organize-pdf-pages/
+
+## Additional browser-based tools
+- Word DOCX to PDF: https://docuworko.com/word-to-pdf/
+- PDF to Word DOCX (selectable text extraction; layout may change): https://docuworko.com/pdf-to-word/
+- PDF to Excel XLSX (heuristic text/table extraction): https://docuworko.com/pdf-to-excel/
+- PDF to PowerPoint (one page image per slide): https://docuworko.com/pdf-to-powerpoint/
+- Compare PDFs (visual pixel comparison): https://docuworko.com/compare-pdfs/
+- Ask Your PDF (local keyword passage retrieval, not generative AI): https://docuworko.com/pdf-chat/
+
+## Conversion limitations
+- DOCX to PDF supports DOCX, not legacy DOC.
+- PDF to DOCX extracts selectable text; it does not preserve original layout or embedded images.
+- PDF to XLSX infers rows and columns from text coordinates; tables need manual review.
+- PDF to PPTX makes image-based slides, not editable text.
+- PDF comparison is a visual pixel estimate, not a semantic or legal comparison.
+- Ask Your PDF searches text locally. It does not call an AI model or API and is not generative AI chat.
+- Third-party CDN providers receive ordinary network metadata when browser libraries are downloaded.
