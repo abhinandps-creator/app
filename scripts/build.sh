@@ -72,7 +72,7 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#compress"
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#pdf-to-jpg">Open this tool</a>|g' pdf-to-jpg/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#jpg-to-pdf">Open this tool</a>|g' jpg-to-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">Open this tool</a>|g' protect-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
 # Keep page-level canonical and Open Graph URLs aligned with production.
