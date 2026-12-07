@@ -58,8 +58,21 @@ for archive in "${archives[@]}"; do
   unzip -oq "$archive" -d "$destination"
 done
 
-# Publish the Edit PDF route as a direct entry to the working in-browser editor.
+# Publish tool routes as direct entries to their working in-browser panels.
 cp "edit-pdf-online-redirect.html" "edit-pdf-online/index.html"
+
+# These SEO landing pages are extracted from ZIPs; keep their primary action
+# pointed at the exact workspace panel after every extraction/build.
+sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=redact#redact">Open DocuWorko</a>|g' redact-pdf/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=edit#fill">Open DocuWorko</a>|g' sign-pdf/index.html fill-pdf-form/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=merge#merge">Open DocuWorko</a>|g' merge-pdf/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#split">Open this tool</a>|g' split-pdf/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#delete">Open this tool</a>|g' delete-pdf-pages/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#compress">Open this tool</a>|g' compress-pdf/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#pdf-to-jpg">Open this tool</a>|g' pdf-to-jpg/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#jpg-to-pdf">Open this tool</a>|g' jpg-to-pdf/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">Open this tool</a>|g' protect-pdf/index.html unlock-pdf/index.html
+sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
 # Keep page-level canonical and Open Graph URLs aligned with production.
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
