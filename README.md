@@ -1,10 +1,10 @@
 # DocuWorko — static PDF toolkit
 
-DocuWorko is a static browser-based PDF toolkit prepared for Cloudflare Pages. PDF operations run in the visitor's browser; the site does not require a PDF-processing backend, API token, database, or build dependencies.
+DocuWorko is a static browser-based PDF toolkit prepared for Cloudflare Workers Static Assets. PDF operations run in the visitor's browser; the site does not require a PDF-processing backend, API token, database, or build dependencies.
 
-## Deploy to Cloudflare Pages from GitHub
+## Deploy to Cloudflare Workers from GitHub
 
-This repository is a plain static HTML site. In Cloudflare Pages, choose **Connect to Git** (not Direct Upload), connect the GitHub repository, and use:
+This repository is a plain static HTML site. In Cloudflare Workers Builds, connect the GitHub repository and use:
 
 | Setting | Value |
 |---|---|
@@ -13,9 +13,10 @@ This repository is a plain static HTML site. In Cloudflare Pages, choose **Conne
 | Framework preset | `None` |
 | Build command | `bash scripts/build.sh` |
 | Build output directory | `.` |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | `/` (repository root) |
 
-The root directory must contain `index.html`, the release ZIP packages, `scripts/build.sh`, `_headers`, `_redirects`, `robots.txt`, and `sitemap.xml`. The build script validates and extracts all packaged pages and assets before deployment. See [CLOUDFLARE-DEPLOY.txt](CLOUDFLARE-DEPLOY.txt) for the full walkthrough. Cloudflare documents that a Pages Direct Upload project cannot later be switched to Git integration; create the project with Git integration from the start.
+The build command must run before the deploy command so the page ZIP packages are extracted. `_redirects` is intentionally limited to relative redirects because Workers Static Assets rejects absolute redirect targets. Configure any cross-domain redirect (such as the legacy domain) with a Cloudflare Redirect Rule in the dashboard. See [CLOUDFLARE-DEPLOY.txt](CLOUDFLARE-DEPLOY.txt) for details.
 
 ## Push this project to a new GitHub repository
 
@@ -41,7 +42,7 @@ Some conversion features are approximate. PDF-to-Word extracts selectable text a
 ## Before public launch
 
 - Test all tools with real sample files on desktop and mobile browsers.
-- Verify `docuworko.com` is connected and canonical before submitting its sitemap.
+- Verify `docuworko.online` is connected and canonical before submitting its sitemap.
 - Monitor the support/privacy address shown on the Contact and Privacy pages.
 - Review the site's privacy and advertising disclosures for your actual use and location.
 - No search position, traffic level, or AdSense approval is guaranteed.
