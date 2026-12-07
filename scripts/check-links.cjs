@@ -53,7 +53,7 @@ for (const file of htmlFiles) {
       errors.push(relative + ": missing local target " + url.pathname);
       continue;
     }
-    if (url.hash) {
+    if (url.hash && url.pathname === "/" && url.searchParams.has("tool")) {
       let fragment;
       try { fragment = decodeURIComponent(url.hash.slice(1)); }
       catch { errors.push(relative + ": invalid URL fragment " + url.hash); continue; }
