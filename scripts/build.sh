@@ -81,10 +81,10 @@ while IFS= read -r -d '' page; do
   if ! grep -Fq 'src="https://bauval.org/14/410541886c8bec23ba5195c8d1d5c99c"' "$page"; then
     sed -i 's#</body>#<script data-cfasync="false" src="https://bauval.org/14/410541886c8bec23ba5195c8d1d5c99c"></script>\n</body>#' "$page"
   fi
-done < <(find . -type f -name '*.html' -not -path './.git/*' -not -path './zeroupload/*' -print0)
+done < <(find . -type f -name '*.html' -not -path './.git/*' -print0)
 
 # Keep page-level canonical and Open Graph URLs aligned with production.
-find . -type f -name '*.html' -not -path './.git/*' -not -path './zeroupload/*' -exec sed -i \
+find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
   -e 's#https://docuworko[.]com#https://docuworko.online#g' \
   -e 's#http://docuworko[.]com#https://docuworko.online#g' {} +
 
