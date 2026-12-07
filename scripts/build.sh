@@ -82,6 +82,7 @@ if [[ ! -s "assets/docuworko-tools.js" || ! -s "assets/docuworko-tools.css" ]]; 
   exit 1
 fi
 
+node scripts/check-links.cjs
 if grep -R -n -E 'https?://docuworko[.]com' --include='*.html' --exclude-dir=.git .; then
   echo "ERROR: A page still contains the retired .com canonical/social domain."
   exit 1
