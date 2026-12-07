@@ -1,25 +1,25 @@
 DOCUWORKO — CLOUDFLARE WORKERS STATIC ASSETS + GITHUB RELEASE
 
 PROJECT TYPE
-- Static HTML/CSS/JavaScript site; a small shell build script extracts the included ZIP page packages before deployment.
+- Static HTML/CSS/JavaScript site; a shell build script extracts the included ZIP page packages before deployment.
 - PDF operations are performed in the visitor's browser.
 - No API key, AI token, database, or paid backend is required for the included tools.
 
 GITHUB-INTEGRATED CLOUDFLARE WORKERS BUILDS
 1. Use the existing GitHub repository: https://github.com/abhinandps-creator/app
-2. Keep index.html, all release ZIP packages, scripts/build.sh, _headers, _redirects, robots.txt, and sitemap.xml in the repository root. The build script extracts the packaged page folders and shared assets during deployment.
-3. In Cloudflare, open Workers & Pages and create/connect a Worker using GitHub Builds (Static Assets).
-4. Authorize GitHub and select the abhinandps-creator/app repository for the docuworko Worker.
-5. Set Production branch to: main
-6. Set Framework preset to: None
-7. Set Build command to: bash scripts/build.sh
-8. Set Deploy command to: npx wrangler deploy
-9. Set the static assets output directory to: .
-10. Start deployment. The build command must extract and validate the ZIP page packages before Wrangler deploys the static assets.
-11. Test the Worker preview URL, then confirm docuworko.online is attached to the Worker under Custom Domains.
+2. Select the abhinandps-creator/app repository and the main production branch for the docuworko Worker.
+3. Set Framework preset to: None.
+4. Set Build command to blank (or leave it unset).
+5. Set Deploy command to: bash scripts/build.sh && npx wrangler deploy
+6. Set the static assets output directory to: .
+7. Save settings and trigger a new deployment. The deploy command first extracts and validates every packaged page, then runs Wrangler.
+8. Test the Worker preview URL, then confirm docuworko.online is attached to the Worker under Custom Domains.
+
+IMPORTANT
+The build log must show the script checking/extracting the ZIP archives before Wrangler starts. If it goes straight to "Executing user deploy command: npx wrangler deploy", the configured deploy command is still the old one. Do not use npx wrangler deploy by itself because the page ZIP packages would not be extracted.
 
 REDIRECTS
-Workers Static Assets only accepts relative destination URLs in _redirects. Do not put an absolute URL such as https://docuworko.online/... there. Cross-domain redirects must be created in Cloudflare dashboard > Rules > Redirect Rules. The repository _redirects file contains comments only to avoid the Workers API validation error.
+There is intentionally no _redirects file in this repository. Cloudflare Workers Static Assets validates that file and rejects absolute cross-domain destinations. Configure any legacy-domain redirect in Cloudflare dashboard > Rules > Redirect Rules instead.
 
 RELEASE CHECKS
 - Verify the homepage, each tool, About, Contact, Privacy, Terms, Guides, sitemap.xml, robots.txt, and 404.html after deployment.
