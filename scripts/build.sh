@@ -82,6 +82,14 @@ if [[ ! -s "assets/docuworko-tools.js" || ! -s "assets/docuworko-tools.css" ]]; 
   exit 1
 fi
 
+required_root_files=(index.html 404.html favicon.svg og-image.png robots.txt sitemap.xml llms.txt site.webmanifest sw.js _headers .assetsignore)
+for file in "${required_root_files[@]}"; do
+  if [[ ! -s "$file" ]]; then
+    echo "ERROR: Missing required root website file: $file"
+    exit 1
+  fi
+done
+
 node scripts/check-links.cjs
 if grep -R -n -E 'https?://docuworko[.]com' --include='*.html' --exclude-dir=.git .; then
   echo "ERROR: A page still contains the retired .com canonical/social domain."
