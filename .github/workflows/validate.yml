@@ -1,4 +1,4 @@
-name: Validate DocuWorko site
+name: Validate and publish DocuWorko pages
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -14,9 +14,26 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build pages and validate local links
+      - name: Extract and validate every page
         run: bash scripts/build.sh
+      - name: Commit extracted static pages for Workers builds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A about contact privacy terms guides assets \
+            edit-pdf-online redact-pdf sign-pdf fill-pdf-form merge-pdf \
+            split-pdf delete-pdf-pages compress-pdf pdf-to-jpg jpg-to-pdf \
+            protect-pdf unlock-pdf ocr-pdf pdf-organizer word-to-pdf \
+            pdf-to-word pdf-to-excel pdf-to-powerpoint compare-pdfs pdf-chat
+          if git diff --cached --quiet; then
+            echo "Extracted page folders are already up to date."
+          else
+            git commit -m "chore: publish extracted static pages"
+            git push
+          fi
