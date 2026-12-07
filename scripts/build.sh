@@ -30,6 +30,11 @@ for archive in "${archives[@]}"; do
   unzip -oq "$archive" -d "$destination"
 done
 
+# Keep page-level canonical and Open Graph URLs aligned with the production domain.
+find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
+  -e 's#https://docuworko\\.com#https://docuworko.online#g' \
+  -e 's#http://docuworko\\.com#https://docuworko.online#g' {} +
+
 # Fail the deployment rather than publishing a broken set of linked pages.
 required_pages=(
   about contact privacy terms guides
