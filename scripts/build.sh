@@ -10,7 +10,7 @@ command -v unzip >/dev/null 2>&1 || {
 }
 
 # Use an explicit Workers Static Assets configuration, not dashboard autodetection.
-if [[ ! -s "wrangler.toml" ]] || ! grep -Eq '^directory = "\\."$' wrangler.toml; then
+if [[ ! -s "wrangler.toml" ]] || ! grep -Eq '^directory = "\."$' wrangler.toml; then
   echo 'ERROR: wrangler.toml must configure [assets] directory = ".".'
   exit 1
 fi
