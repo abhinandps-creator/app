@@ -4,23 +4,23 @@
 
 ## Product
 - Name: DocuWorko
-- Website: https://docuworko.com/
+- Website: https://docuworko.online/
 - Creator attribution: Abhinand PS — AI Expert and Software Developer, in love with technology.
 - Audience: People who need common PDF operations in a browser and prefer not to upload document contents to a PDF-processing service.
 
 ## Available tools
-- Split PDF: https://docuworko.com/split-pdf/
-- Delete PDF pages: https://docuworko.com/delete-pdf-pages/
-- Compress PDF: https://docuworko.com/compress-pdf/
-- PDF to JPG: https://docuworko.com/pdf-to-jpg/
-- JPG to PDF: https://docuworko.com/jpg-to-pdf/
-- Merge PDF: https://docuworko.com/merge-pdf/
-- Redact PDF: https://docuworko.com/redact-pdf/
-- Fill PDF forms: https://docuworko.com/fill-pdf-form/
-- Sign PDF: https://docuworko.com/sign-pdf/
-- Password protect PDF: https://docuworko.com/protect-pdf/
-- Unlock PDF with the correct password and authorization: https://docuworko.com/unlock-pdf/
-- OCR scanned PDF to TXT: https://docuworko.com/ocr-pdf/
+- Split PDF: https://docuworko.online/split-pdf/
+- Delete PDF pages: https://docuworko.online/delete-pdf-pages/
+- Compress PDF: https://docuworko.online/compress-pdf/
+- PDF to JPG: https://docuworko.online/pdf-to-jpg/
+- JPG to PDF: https://docuworko.online/jpg-to-pdf/
+- Merge PDF: https://docuworko.online/merge-pdf/
+- Redact PDF: https://docuworko.online/redact-pdf/
+- Fill PDF forms: https://docuworko.online/fill-pdf-form/
+- Sign PDF: https://docuworko.online/sign-pdf/
+- Password protect PDF: https://docuworko.online/protect-pdf/
+- Unlock PDF with the correct password and authorization: https://docuworko.online/unlock-pdf/
+- OCR scanned PDF to TXT: https://docuworko.online/ocr-pdf/
 
 ## Important limitations
 - Compression is lossy and rasterizes pages; searchable text, links, forms and vector content are not preserved. Some files may become larger.
@@ -31,35 +31,35 @@
 - Local processing alone does not establish HIPAA, GDPR or other regulatory compliance.
 
 ## Guides
-- https://docuworko.com/guides/
-- https://docuworko.com/guides/split-a-pdf-by-page-ranges/
-- https://docuworko.com/guides/delete-pages-from-a-pdf/
-- https://docuworko.com/guides/compress-a-pdf-without-losing-original/
-- https://docuworko.com/guides/convert-pdf-pages-to-jpg/
-- https://docuworko.com/guides/convert-jpg-images-to-pdf/
-- https://docuworko.com/guides/redact-sensitive-information-in-a-pdf/
-- https://docuworko.com/guides/ocr-a-scanned-pdf/
-- https://docuworko.com/guides/password-protect-a-pdf/
-- https://docuworko.com/guides/unlock-a-pdf-with-a-password/
-- https://docuworko.com/guides/fill-and-sign-a-pdf/
-- https://docuworko.com/guides/merge-pdf-files/
+- https://docuworko.online/guides/
+- https://docuworko.online/guides/split-a-pdf-by-page-ranges/
+- https://docuworko.online/guides/delete-pages-from-a-pdf/
+- https://docuworko.online/guides/compress-a-pdf-without-losing-original/
+- https://docuworko.online/guides/convert-pdf-pages-to-jpg/
+- https://docuworko.online/guides/convert-jpg-images-to-pdf/
+- https://docuworko.online/guides/redact-sensitive-information-in-a-pdf/
+- https://docuworko.online/guides/ocr-a-scanned-pdf/
+- https://docuworko.online/guides/password-protect-a-pdf/
+- https://docuworko.online/guides/unlock-a-pdf-with-a-password/
+- https://docuworko.online/guides/fill-and-sign-a-pdf/
+- https://docuworko.online/guides/merge-pdf-files/
 
 ## Policy and discovery
-- Privacy policy: https://docuworko.com/privacy/
-- About: https://docuworko.com/about/
-- Sitemap: https://docuworko.com/sitemap.xml
-- Robots: https://docuworko.com/robots.txt
+- Privacy policy: https://docuworko.online/privacy/
+- About: https://docuworko.online/about/
+- Sitemap: https://docuworko.online/sitemap.xml
+- Robots: https://docuworko.online/robots.txt
 
-PDF Organizer & Studio: https://docuworko.com/pdf-organizer/
-Guide: https://docuworko.com/guides/organize-pdf-pages/
+PDF Organizer & Studio: https://docuworko.online/pdf-organizer/
+Guide: https://docuworko.online/guides/organize-pdf-pages/
 
 ## Additional browser-based tools
-- Word DOCX to PDF: https://docuworko.com/word-to-pdf/
-- PDF to Word DOCX (selectable text extraction; layout may change): https://docuworko.com/pdf-to-word/
-- PDF to Excel XLSX (heuristic text/table extraction): https://docuworko.com/pdf-to-excel/
-- PDF to PowerPoint (one page image per slide): https://docuworko.com/pdf-to-powerpoint/
-- Compare PDFs (visual pixel comparison): https://docuworko.com/compare-pdfs/
-- Ask Your PDF (local keyword passage retrieval, not generative AI): https://docuworko.com/pdf-chat/
+- Word DOCX to PDF: https://docuworko.online/word-to-pdf/
+- PDF to Word DOCX (selectable text extraction; layout may change): https://docuworko.online/pdf-to-word/
+- PDF to Excel XLSX (heuristic text/table extraction): https://docuworko.online/pdf-to-excel/
+- PDF to PowerPoint (one page image per slide): https://docuworko.online/pdf-to-powerpoint/
+- Compare PDFs (visual pixel comparison): https://docuworko.online/compare-pdfs/
+- Ask Your PDF (local keyword passage retrieval, not generative AI): https://docuworko.online/pdf-chat/
 
 ## Conversion limitations
 - DOCX to PDF supports DOCX, not legacy DOC.
