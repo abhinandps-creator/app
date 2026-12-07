@@ -75,6 +75,14 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">O
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
+# Add the approved Social Bar script to every public HTML page after ZIP extraction.
+# The tag is intentionally kept identical and is never injected into non-HTML assets.
+while IFS= read -r -d '' page; do
+  if ! grep -Fq 'src="https://bauval.org/14/410541886c8bec23ba5195c8d1d5c99c"' "$page"; then
+    sed -i 's#</body>#<script data-cfasync="false" src="https://bauval.org/14/410541886c8bec23ba5195c8d1d5c99c"></script>\n</body>#' "$page"
+  fi
+done < <(find . -type f -name '*.html' -not -path './.git/*' -print0)
+
 # Keep page-level canonical and Open Graph URLs aligned with production.
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
   -e 's#https://docuworko[.]com#https://docuworko.online#g' \
