@@ -9,9 +9,9 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ignored = new Set(['.git', 'node_modules', 'zeroupload']);
 const patterns = [
-  /<script\\b[^>]*>[\\s\\S]*?\\batOptions\\s*=\\s*\\{[\\s\\S]*?['"]1782a0478c8ece5943aea34e60b96092['"][\\s\\S]*?<\\/script>/gi,
-  /<script\\b[^>]*\\bsrc\\s*=\\s*['"]https?:\\/\\/bauval\\.org\\/[^'"]+['"][^>]*>\\s*<\\/script>/gi,
-  /<div\\b[^>]*\\bid\\s*=\\s*['"]container-84cc6ab4e5a44ddd105fad0e05bba8ff['"][^>]*>\\s*<\\/div>/gi
+  /<script\b[^>]*>[\s\S]*?\batOptions\s*=\s*\{[\s\S]*?['"]1782a0478c8ece5943aea34e60b96092['"][\s\S]*?<\/script>/gi,
+  /<script\b[^>]*\bsrc\s*=\s*['"]https?:\/\/bauval\.org\/[^'"]+['"][^>]*>\s*<\/script>/gi,
+  /<div\b[^>]*\bid\s*=\s*['"]container-84cc6ab4e5a44ddd105fad0e05bba8ff['"][^>]*>\s*<\/div>/gi
 ];
 
 let scanned = 0;
@@ -31,7 +31,7 @@ function visit(directory) {
     const original = fs.readFileSync(file, 'utf8');
     let cleaned = original;
     for (const pattern of patterns) cleaned = cleaned.replace(pattern, '');
-    if (/bauval\\.org|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff|container-84cc6ab4e5a44ddd105fad0e05bba8ff/i.test(cleaned)) {
+    if (/bauval\.org|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff|container-84cc6ab4e5a44ddd105fad0e05bba8ff/i.test(cleaned)) {
       throw new Error('Adsterra code remains in ' + path.relative(root, file));
     }
     if (cleaned !== original) {
