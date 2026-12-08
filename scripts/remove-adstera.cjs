@@ -9,6 +9,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ignored = new Set(['.git', 'node_modules', 'zeroupload']);
 const patterns = [
+  /<div\\b[^>]*class\\s*=\\s*['"][^'"]*\\bdw-ad-slot\\b[^'"]*['"][^>]*>[\\s\\S]*?1782a0478c8ece5943aea34e60b96092[\\s\\S]*?<\\/div>/gi,
   /<script\b[^>]*>[\s\S]*?\batOptions\s*=\s*\{[\s\S]*?['"]1782a0478c8ece5943aea34e60b96092['"][\s\S]*?<\/script>/gi,
   /<script\b[^>]*\bsrc\s*=\s*['"]https?:\/\/bauval\.org\/[^'"]+['"][^>]*>\s*<\/script>/gi,
   /<div\b[^>]*\bid\s*=\s*['"]container-84cc6ab4e5a44ddd105fad0e05bba8ff['"][^>]*>\s*<\/div>/gi
