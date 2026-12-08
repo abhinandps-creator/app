@@ -78,6 +78,10 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open
 # Do not inject third-party advertising networks during builds.
 # AdSense is configured independently in the site's head and account.
 
+# Strip legacy Adsterra snippets from all generated DocuWorko HTML pages,
+# including pages unpacked from release ZIPs.
+node scripts/remove-adstera.cjs
+
 # Keep page-level canonical and Open Graph URLs aligned with production.
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
   -e 's#https://docuworko[.]com#https://docuworko.online#g' \
