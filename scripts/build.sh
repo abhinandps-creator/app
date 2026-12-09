@@ -96,6 +96,19 @@ function walk(dir) {
         .replace(/<script\b(?=[^>]*(?:bauval\.org|adsterra|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff))[^>]*>[\s\S]*?<\/script>/gi, '')
         .replace(/<!--\s*Adsterra Social Bar\s*-->/gi, '')
         .replace(/<div\b[^>]*id=["']container-84cc6ab4e5a44ddd105fad0e05bba8ff["'][^>]*>[\s\S]*?<\/div>/gi, '');
+      // Enable AdSense Auto ads on content pages only. Keep legal, contact,
+      // error and redirect-only pages free of ad code.
+      const relative = path.relative('.', file).split(path.sep).join('/');
+      const noAds = new Set([
+        '404.html', 'privacy/index.html', 'contact/index.html',
+        'terms/index.html', 'edit-pdf-online-redirect.html'
+      ]);
+      const adsScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+      if (!noAds.has(relative) && !html.includes(adsScript)) {
+        const tag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344" crossorigin="anonymous"></script>';
+        if (!/<\\/head>/i.test(html)) throw new Error('Cannot add AdSense code; missing head close in ' + relative);
+        html = html.replace(/<\\/head>/i, tag + '\\n</head>');
+      }
       fs.writeFileSync(file, html);
     }
   }
