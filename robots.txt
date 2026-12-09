@@ -1,4 +1,4 @@
-# Public pages are available to search engines and user-directed answer engines.
+# Public content is available to search and answer-engine crawlers.
 User-agent: *
 Allow: /
 
@@ -14,29 +14,28 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: Claude-SearchBot
 Allow: /
 
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Applebot
 Allow: /
 
-# Google-Extended enables Gemini app/Vertex AI grounding and model-training use.
-# It does not control Google Search inclusion or ranking.
-User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 
-# These are training-oriented crawlers, not the search/retrieval crawlers above.
-# Keeping them disallowed does not opt the site out of Google Search or ChatGPT Search.
-User-agent: GPTBot
-Disallow: /
+User-agent: Bytespider
+Allow: /
 
-User-agent: ClaudeBot
+# Training crawlers are distinct from search/retrieval crawlers.
+# This site explicitly permits the listed crawlers above; review these
+# permissions periodically as crawler policies and user preferences evolve.
+User-agent: GPTBot
 Disallow: /
 
 Sitemap: https://docuworko.online/sitemap.xml
