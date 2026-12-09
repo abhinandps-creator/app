@@ -58,7 +58,7 @@ export function createSeoHead({ title, description, path: route, image = DEFAULT
     `<meta name="twitter:image" content="${escapeHtml(imageUrl)}">`,
     `<script type="application/ld+json">${json(software)}</script>`,
     faq ? `<script type="application/ld+json">${json(faq)}</script>` : ""
-  ].filter(Boolean).join("\\n");
+  ].filter(Boolean).join("\n");
 }
 
 export function applySeoHead(html, config) {
@@ -66,14 +66,14 @@ export function applySeoHead(html, config) {
   const marker = "<!-- DOCUWORKO-SEO-METADATA -->";
   const head = createSeoHead(config);
   const clean = html.replace(/<!-- DOCUWORKO-SEO-METADATA -->[\s\S]*?<!-- \/DOCUWORKO-SEO-METADATA -->/g, "");
-  const block = `${marker}\\n${head}\\n<!-- /DOCUWORKO-SEO-METADATA -->\\n`;
+  const block = `${marker}\n${head}\n<!-- /DOCUWORKO-SEO-METADATA -->\n`;
   return clean.replace(/<\/head>/i, `${block}</head>`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const [file, configFile] = process.argv.slice(2);
   if (!file || !configFile) {
-    process.stderr.write("Usage: node scripts/seo-metadata.mjs <html-file> <seo-config.json>\\n");
+    process.stderr.write("Usage: node scripts/seo-metadata.mjs <html-file> <seo-config.json>\n");
     process.exit(2);
   }
   const html = fs.readFileSync(file, "utf8");
