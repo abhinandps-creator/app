@@ -3,6 +3,7 @@ import fs from "node:fs";
 const file = "redact-pdf/index.html";
 const marker = '<!-- DOCUWORKO-REDACT-GUIDE -->';
 const directAnswer = '<section class="direct-answer" aria-label="Direct answer"><strong>Direct answer:</strong> DocuWorko Redact PDF processes the selected document in your browser and exports rasterized page images with the original embedded text and vector layers removed from those pages. It does not upload the PDF to a DocuWorko document-processing server. Inspect the exported file before sharing; selectable text, links, forms and accessibility structure may be lost.</section>';
+const topAd = '<div class="ad-reserve-top" role="complementary" aria-label="Reserved top advertising space">Reserved advertising space — no advertisement is guaranteed to appear</div>';
 const article = `
 ${marker}
 <article class="seo-guide" aria-labelledby="redact-guide-title">
