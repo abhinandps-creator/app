@@ -143,6 +143,14 @@ find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
   -e 's#https://docuworko[.]com#https://docuworko.online#g' \
   -e 's#http://docuworko[.]com#https://docuworko.online#g' {} +
 
+# Apply validated, build-time metadata after extracting the source page archives.
+node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
+
+# Publish the requested privacy-policy URL while retaining the legacy /privacy/ route.
+mkdir -p privacy-policy
+cp privacy/index.html privacy-policy/index.html
+sed -i 's#https://docuworko[.]online/privacy/#https://docuworko.online/privacy-policy/#g; s#href="/privacy/"#href="/privacy-policy/"#g' privacy-policy/index.html
+
 required_pages=(
   about contact privacy terms guides
   edit-pdf-online redact-pdf sign-pdf fill-pdf-form merge-pdf
