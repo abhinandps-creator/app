@@ -69,7 +69,7 @@ ${marker}
 `;
 let html = fs.readFileSync(file, "utf8");
 if (!html.includes('class="direct-answer"')) {
-  const h1Start = html.search(/<h1\\b/i);
+  const h1Start = html.search(/<h1\b/i);
   const h1End = h1Start < 0 ? -1 : html.indexOf("</h1>", h1Start);
   if (h1End < 0) throw new Error("Redact PDF page is missing its primary heading.");
   html = html.slice(0, h1End + 5) + directAnswer + html.slice(h1End + 5);
