@@ -145,6 +145,7 @@ find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
 
 # Apply validated, build-time metadata after extracting the source page archives.
 node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
+node scripts/enhance-redact-page.mjs
 
 # Publish the requested privacy-policy URL while retaining the legacy /privacy/ route.
 mkdir -p privacy-policy
