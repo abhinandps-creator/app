@@ -276,7 +276,97 @@ h1{max-width:950px;margin:22px auto 16px;font-size:clamp(38px,5.4vw,66px);line-h
 .group-symbol{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#dff8ed,#e8f1ff);color:#087f70;font-size:22px;box-shadow:inset 0 1px 0 #fff,0 5px 14px rgba(16,36,58,.07)}
 @media(max-width:520px){.tool-icon{width:42px;height:42px;flex-basis:42px}.tool-icon:before{font-size:21px}.brand:before{width:40px;height:40px;flex-basis:40px}}
 @media(prefers-reduced-motion:reduce){.tool-icon{transition:none}}
-</style></head>
+</style>
+<style id="responsive-overlap-fix">
+/* Responsive safeguards: prevent flex/grid children and long labels from overflowing. */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:320px;max-width:100%;overflow-x:hidden}
+img,svg,video,iframe,canvas{max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0}
+h1,h2,h3,h4,p,small,strong,label,a,span,li{overflow-wrap:anywhere}
+.wrap,.workspace,.panel,.seo,.tool-directory,.site-footer,.footer-inner{min-width:0;max-width:100%}
+.topline,.panelhead,.btnrow,.toolbar,.trustline,.directory-heading,.merge-item,.site-footer .footer-inner{min-width:0}
+.topline>* , .panelhead>* , .toolbar>* , .btnrow>*{min-width:0}
+.tabs{min-width:0;flex-wrap:wrap}
+.tab{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.panel{min-width:0}
+.drop{min-width:0;max-width:100%}
+.profilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profilegrid>*{min-width:0}
+.merge-item{flex-wrap:wrap}
+.merge-item .fname{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.merge-item button{flex:0 0 auto;max-width:100%}
+.pages{min-width:0}
+.pagecheck{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.stage{min-width:0;max-width:100%}
+.pagewrap{max-width:100%;min-width:0}
+.pagewrap canvas{width:auto;max-width:100%;height:auto}
+.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool-card{min-width:0;max-width:100%}
+.tool-card span,.tool-card strong,.tool-card small{min-width:0;overflow-wrap:anywhere}
+.site-footer .footer-links{min-width:0}
+.site-footer .footer-copy{min-width:0;overflow-wrap:anywhere}
+input,select,textarea{width:auto;max-width:100%}
+.fieldinput,.profilegrid input{width:100%;min-width:0}
+@media(max-width:900px){
+ .wrap{width:calc(100% - 32px)}
+ .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site-footer .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site-footer .footer-links{grid-column:1/-1;justify-content:flex-start}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 24px)}
+ .topline{flex-wrap:wrap}
+ .brand{font-size:clamp(18px,5vw,22px)}
+ .privacy{max-width:100%}
+ .hero{padding:32px 0 20px}
+ h1{font-size:clamp(28px,8vw,42px);line-height:1.08;letter-spacing:-1px;overflow-wrap:normal}
+ .sub{font-size:15px;line-height:1.6}
+ .trustline{align-items:flex-start;gap:8px}
+ .workspace{border-radius:16px;margin:12px auto 30px}
+ .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
+ .tab{width:100%;padding:10px 7px;font-size:12px;line-height:1.35}
+ .panel{padding:14px}
+ .panel h2{font-size:clamp(18px,5vw,22px)}
+ .panelhead{align-items:stretch}
+ .drop{padding:20px 12px}
+ .btnrow{gap:7px}
+ .btnrow .btn,.toolbar .btn{flex:1 1 auto;white-space:normal;line-height:1.3}
+ .toolbar{align-items:stretch}
+ .toolbar .spacer{display:none}
+ .profilegrid{grid-template-columns:minmax(0,1fr)}
+ .stage{padding:7px;min-height:120px}
+ .tool-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .tool-card{padding:12px}
+ .directory-heading{align-items:flex-start}
+ .seo{padding:24px 0 42px}
+ .seo h2{font-size:clamp(20px,6vw,25px)}
+ .seo p,.seo li{overflow-wrap:anywhere}
+ .site-footer{padding:26px 16px 20px}
+ .site-footer .footer-inner{grid-template-columns:minmax(0,1fr);gap:14px}
+ .site-footer .footer-links{grid-column:auto;justify-content:flex-start}
+ .site-footer .footer-copy{grid-column:auto}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 20px)}
+ .brand:before{width:34px;height:34px;flex-basis:34px}
+ .brand{gap:7px;font-size:18px}
+ .privacy{font-size:10px;padding:6px 8px}
+ .panel{padding:11px}
+ .tab{font-size:11px;padding:9px 5px}
+ .btn{padding:8px 9px;font-size:12px}
+ .merge-item{gap:6px}
+ .merge-item .fname{flex-basis:100%}
+ .merge-item button{flex:1 1 auto}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+ .hero{padding-top:22px;padding-bottom:14px}
+ .topline{min-height:56px}
+}
+</style>
+
+</head>
 <body>
 <header class="top"><div class="wrap topline"><a class="brand" href="/" aria-label="DocuWorko home" style="color:#fff;text-decoration:none"><span>DocuWorko</span></a><div class="privacy">● Files stay on your device · No account needed</div></div></header>
 <main class="wrap">
