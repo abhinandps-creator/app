@@ -150,9 +150,10 @@ node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.jso
 mkdir -p privacy-policy
 cp privacy/index.html privacy-policy/index.html
 sed -i 's#https://docuworko[.]online/privacy/#https://docuworko.online/privacy-policy/#g; s#href="/privacy/"#href="/privacy-policy/"#g' privacy-policy/index.html
+find . -type f -name '*.html' -not -path './.git/*' -exec sed -i 's#href="/privacy/"#href="/privacy-policy/"#g' {} +
 
 required_pages=(
-  about contact privacy terms guides
+  about contact privacy privacy-policy terms guides
   edit-pdf-online redact-pdf sign-pdf fill-pdf-form merge-pdf
   split-pdf delete-pdf-pages compress-pdf pdf-to-jpg jpg-to-pdf
   protect-pdf unlock-pdf ocr-pdf pdf-organizer word-to-pdf
