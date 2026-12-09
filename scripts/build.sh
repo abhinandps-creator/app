@@ -75,15 +75,8 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">O
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
-# Replace the floating Social Bar with a contained Native Banner slot.
-# The homepage has hand-placed Native and 300x250 display slots; other pages get
-# one Native Banner after their main content. Keep the operation idempotent.
-while IFS= read -r -d '' page; do
-  sed -i 's#<script data-cfasync="false" src="https://bauval.org/14/410541886c8bec23ba5195c8d1d5c99c"></script>##g' "$page"
-  if ! grep -Fq 'container-84cc6ab4e5a44ddd105fad0e05bba8ff' "$page"; then
-    sed -i 's#</main>#<div class="dw-ad-slot dw-native-ad" aria-label="Advertisement" style="width:100%;max-width:600px;min-height:100px;margin:24px auto;display:flex;justify-content:center;align-items:center;overflow:hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/84cc6ab4e5a44ddd105fad0e05bba8ff"></script><div id="container-84cc6ab4e5a44ddd105fad0e05bba8ff"></div></div>\n</main>#' "$page"
-  fi
-done < <(find . -type f -name '*.html' -not -path './.git/*' -print0)
+# Advertising scripts are intentionally not injected during builds.
+
 
 # Keep page-level canonical and Open Graph URLs aligned with production.
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
