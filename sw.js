@@ -1,6 +1,6 @@
 /* DocuWorko service worker: caches only same-origin site pages/assets.
    User-selected PDF bytes are Blob/File data and are never placed in this cache. */
-const CACHE_NAME = 'docuworko-shell-v3';
+const CACHE_NAME = 'docuworko-shell-v4';
 const MAX_ASSETS = 80;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
-        const response = await fetch(request);
+        const response = await fetch(new Request(request, { cache: 'no-store' }));
         if (response && response.ok) {
           await cache.put(request, response.clone());
           await trimCache(cache);
@@ -46,15 +46,16 @@ self.addEventListener('fetch', event => {
   if (/\.(?:css|js|svg|png|webp|jpg|jpeg|ico|webmanifest|woff2?)$/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
-      const network = fetch(request).then(async response => {
+      try {
+        const response = await fetch(new Request(request, { cache: 'no-store' }));
         if (response && response.ok) {
           await cache.put(request, response.clone());
           await trimCache(cache);
         }
         return response;
-      }).catch(() => null);
-      return cached || (await network) || Response.error();
+      } catch (_) {
+        return (await cache.match(request)) || Response.error();
+      }
     })());
   }
 });
