@@ -106,8 +106,9 @@ function walk(dir) {
       const adsScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
       if (!noAds.has(relative) && !html.includes(adsScript)) {
         const tag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344" crossorigin="anonymous"></script>';
-        if (!/<\\/head>/i.test(html)) throw new Error('Cannot add AdSense code; missing head close in ' + relative);
-        html = html.replace(/<\\/head>/i, tag + '\\n</head>');
+        const headClose = html.toLowerCase().lastIndexOf('</head>');
+        if (headClose < 0) throw new Error('Cannot add AdSense code; missing head close in ' + relative);
+        html = html.slice(0, headClose) + tag + String.fromCharCode(10) + html.slice(headClose);
       }
       fs.writeFileSync(file, html);
     }
