@@ -16,7 +16,17 @@ function absoluteUrl(value) {
   return url.href;
 }
 
-export function createSeoHead({ title, description, path: route, image = DEFAULT_IMAGE, faqs = [], dateModified = "2026-12-09" }) {
+export function createSeoHead({
+  title,
+  description,
+  path: route,
+  image = DEFAULT_IMAGE,
+  faqs = [],
+  featureList = [],
+  howTo = [],
+  breadcrumbs = [],
+  dateModified = "2026-12-09"
+}) {
   if (!title || title.length > 60) throw new Error("SEO title is required and must be at most 60 characters.");
   if (!description || description.length > 155) throw new Error("SEO description is required and must be at most 155 characters.");
   if (!route?.startsWith("/")) throw new Error("SEO path must begin with /.");
@@ -27,9 +37,11 @@ export function createSeoHead({ title, description, path: route, image = DEFAULT
     "@type": "SoftwareApplication",
     name: "DocuWorko",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Any modern browser",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript and a modern browser",
     url: canonical,
     description,
+    featureList,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
   };
   const faq = faqs.length ? {
@@ -42,6 +54,35 @@ export function createSeoHead({ title, description, path: route, image = DEFAULT
     }))
   } : null;
   const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
+  const howToSchema = howTo.length ? {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: title,
+    description,
+    step: howTo.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text
+    }))
+  } : null;
+  const breadcrumbSchema = breadcrumbs.length ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path)
+    }))
+  } : {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: title, item: canonical }
+    ]
+  };
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}">`,
@@ -57,7 +98,9 @@ export function createSeoHead({ title, description, path: route, image = DEFAULT
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
     `<meta name="twitter:image" content="${escapeHtml(imageUrl)}">`,
     `<script type="application/ld+json">${json(software)}</script>`,
-    faq ? `<script type="application/ld+json">${json(faq)}</script>` : ""
+    faq ? `<script type="application/ld+json">${json(faq)}</script>` : "",
+    howToSchema ? `<script type="application/ld+json">${json(howToSchema)}</script>` : "",
+    `<script type="application/ld+json">${json(breadcrumbSchema)}</script>`
   ].filter(Boolean).join("\n");
 }
 
