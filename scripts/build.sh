@@ -75,7 +75,7 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">O
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
-# Apply server-rendered metadata and GEO content after ZIP extraction.
+# Apply server-rendered metadata, direct answers, comparison content and reserved ad zones after ZIP extraction.
 node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
 node scripts/enhance-redact-page.mjs
 
