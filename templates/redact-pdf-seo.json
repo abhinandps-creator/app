@@ -21,5 +21,40 @@
       "question": "Will links, forms and accessibility text remain?",
       "answer": "Rasterized output may not preserve selectable text, links, form fields, tags, bookmarks or screen-reader structure. Keep an untouched original and use a specialist archival workflow when those features are required."
     }
+  ],
+  "featureList": [
+    "Browser-based PDF redaction",
+    "Rasterized redacted page export",
+    "No DocuWorko document-processing upload",
+    "Free to use",
+    "No DocuWorko account required"
+  ],
+  "howTo": [
+    {
+      "name": "Prepare a copy",
+      "text": "Keep the original PDF secure and work on a duplicate."
+    },
+    {
+      "name": "Select and inspect the PDF",
+      "text": "Open the redaction workspace, select a PDF and inspect every page."
+    },
+    {
+      "name": "Mark sensitive regions",
+      "text": "Cover each complete sensitive region, including repeated occurrences."
+    },
+    {
+      "name": "Export and verify",
+      "text": "Download the rasterized copy, open it in a separate PDF reader and inspect every redacted page."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "name": "Home",
+      "path": "/"
+    },
+    {
+      "name": "Redact PDF",
+      "path": "/redact-pdf/"
+    }
   ]
 }
