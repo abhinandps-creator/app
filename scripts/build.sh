@@ -78,6 +78,36 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open
 # Advertising scripts are intentionally not injected during builds.
 
 
+
+# Hard-remove legacy Adsterra injections from every published HTML page after
+# archive extraction, so stale ZIP packages cannot reintroduce ad scripts.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const skip = new Set(['.git', 'node_modules']);
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue;
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(file);
+    else if (entry.isFile() && file.endsWith('.html')) {
+      let html = fs.readFileSync(file, 'utf8');
+      html = html
+        .replace(/<script\\b(?=[^>]*(?:bauval\\.org|adsterra|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff))[^>]*>[\\s\\S]*?<\\/script>/gi, '')
+        .replace(/<!--\\s*Adsterra Social Bar\\s*-->/gi, '')
+        .replace(/<div\\b[^>]*id=["']container-84cc6ab4e5a44ddd105fad0e05bba8ff["'][^>]*>[\\s\\S]*?<\\/div>/gi, '');
+      fs.writeFileSync(file, html);
+    }
+  }
+}
+walk('.');
+NODE
+
+if grep -R -n -E 'bauval[.]org|adsterra|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff' --include='*.html' --include='*.js' --include='*.css' .; then
+  echo "ERROR: An Adsterra script or identifier remains in published site assets."
+  exit 1
+fi
+
 # Keep page-level canonical and Open Graph URLs aligned with production.
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
   -e 's#https://docuworko[.]com#https://docuworko.online#g' \
