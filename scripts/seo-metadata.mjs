@@ -65,9 +65,9 @@ export function applySeoHead(html, config) {
   if (!html.includes("</head>")) throw new Error("Cannot add SEO metadata: missing </head>.");
   const marker = "<!-- DOCUWORKO-SEO-METADATA -->";
   const head = createSeoHead(config);
-  const clean = html.replace(/<!-- DOCUWORKO-SEO-METADATA -->[\\s\\S]*?<!-- \/DOCUWORKO-SEO-METADATA -->/g, "");
+  const clean = html.replace(/<!-- DOCUWORKO-SEO-METADATA -->[\s\S]*?<!-- \/DOCUWORKO-SEO-METADATA -->/g, "");
   const block = `${marker}\\n${head}\\n<!-- /DOCUWORKO-SEO-METADATA -->\\n`;
-  return clean.replace(/<\\/head>/i, `${block}</head>`);
+  return clean.replace(/<\/head>/i, `${block}</head>`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
