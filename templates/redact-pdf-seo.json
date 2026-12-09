@@ -1,0 +1,25 @@
+{
+  "title": "Redact PDF Offline — Permanently Remove Text | DocuWorko",
+  "description": "Black out sensitive PDF content in your browser. Export a flattened redacted copy without uploading your document to DocuWorko.",
+  "path": "/redact-pdf/",
+  "image": "/og-image.png",
+  "dateModified": "2026-12-09",
+  "faqs": [
+    {
+      "question": "Does DocuWorko upload my PDF?",
+      "answer": "The PDF redaction workspace processes the selected document in your browser. DocuWorko does not send the document to a DocuWorko document-processing server. Network requests for application libraries and other website resources may still occur."
+    },
+    {
+      "question": "Does redaction permanently remove the selected text?",
+      "answer": "The exported redacted pages are rasterized so the original PDF text and vector objects are not retained in the output page. Review every page and the exported file before sharing."
+    },
+    {
+      "question": "Can someone recover text from a redacted PDF?",
+      "answer": "Rasterization removes the original text layer from the exported page, but no workflow can protect against an unredacted original, screenshots, backups, OCR guesses, or information visible outside the redaction area. Keep originals secure and inspect the result."
+    },
+    {
+      "question": "Will links, forms and accessibility text remain?",
+      "answer": "Rasterized output may not preserve selectable text, links, form fields, tags, bookmarks or screen-reader structure. Keep an untouched original and use a specialist archival workflow when those features are required."
+    }
+  ]
+}
