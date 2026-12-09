@@ -1,6 +1,6 @@
 /* DocuWorko service worker: caches only same-origin site pages/assets.
    User-selected PDF bytes are Blob/File data and are never placed in this cache. */
-const CACHE_NAME = 'docuworko-shell-v5';
+const CACHE_NAME = 'docuworko-shell-v6';
 const MAX_ASSETS = 80;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -12,6 +12,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
+    // Remove every cache created by earlier DocuWorko service-worker versions.
     await Promise.all(keys.filter(key => key.startsWith('docuworko-') && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
