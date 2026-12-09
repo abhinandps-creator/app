@@ -93,9 +93,9 @@ function walk(dir) {
     else if (entry.isFile() && file.endsWith('.html')) {
       let html = fs.readFileSync(file, 'utf8');
       html = html
-        .replace(/<script\\b(?=[^>]*(?:bauval\\.org|adsterra|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff))[^>]*>[\\s\\S]*?<\\/script>/gi, '')
-        .replace(/<!--\\s*Adsterra Social Bar\\s*-->/gi, '')
-        .replace(/<div\\b[^>]*id=["']container-84cc6ab4e5a44ddd105fad0e05bba8ff["'][^>]*>[\\s\\S]*?<\\/div>/gi, '');
+        .replace(/<script\b(?=[^>]*(?:bauval\.org|adsterra|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff))[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<!--\s*Adsterra Social Bar\s*-->/gi, '')
+        .replace(/<div\b[^>]*id=["']container-84cc6ab4e5a44ddd105fad0e05bba8ff["'][^>]*>[\s\S]*?<\/div>/gi, '');
       fs.writeFileSync(file, html);
     }
   }
