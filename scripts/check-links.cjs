@@ -10,7 +10,7 @@ const htmlFiles = [];
 
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "scripts") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "scripts" || entry.name === "zeroupload") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) htmlFiles.push(full);

@@ -84,7 +84,7 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open
 node <<'NODE'
 const fs = require('fs');
 const path = require('path');
-const skip = new Set(['.git', 'node_modules']);
+const skip = new Set(['.git', 'node_modules', 'zeroupload']);
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (skip.has(entry.name)) continue;
@@ -101,6 +101,22 @@ function walk(dir) {
   }
 }
 walk('.');
+
+// The privacy ZIP is the source of truth during extraction. Add the Google
+// advertising disclosure after extraction so the published page cannot drift.
+const privacyPath = path.join('privacy', 'index.html');
+if (fs.existsSync(privacyPath)) {
+  let privacy = fs.readFileSync(privacyPath, 'utf8');
+  const marker = 'id="google-advertising-disclosure"';
+  if (!privacy.includes(marker)) {
+    const disclosure = '<h2 id="google-advertising-disclosure">7. Advertising, cookies and Google services</h2><p>DocuWorko includes Google AdSense code for publisher site verification and may display advertisements if the site is approved and advertising is enabled. When Google ads are served, Google and its advertising partners may use cookies, web beacons, IP addresses and other identifiers to collect or receive information from this website and other websites or apps. They may use this information to provide, measure and personalize advertising, subject to your choices and applicable law. Third parties, including Google, may place and read cookies in your browser or use web beacons and IP addresses as a result of ad serving.</p><p>Learn <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">how Google uses data when you use partner sites or apps</a>. You can review or change Google ad personalization settings at <a href="https://adssettings.google.com/" rel="noopener noreferrer">Google Ads Settings</a>. Your browser also provides controls to block or delete cookies; blocking cookies may affect some website features and advertising.</p><p>Where required, advertising consent choices for visitors in the European Economic Area, the United Kingdom and Switzerland must be collected through a Google-certified consent management platform before relevant ads are served. The advertising providers may process information under their own privacy policies.</p>';
+    if (!privacy.includes('</section></main>')) {
+      throw new Error('Could not locate the privacy policy insertion point.');
+    }
+    privacy = privacy.replace('</section></main>', disclosure + '</section></main>');
+    fs.writeFileSync(privacyPath, privacy);
+  }
+}
 NODE
 
 if grep -R -n -E 'bauval[.]org|adsterra|1782a0478c8ece5943aea34e60b96092|410541886c8bec23ba5195c8d1d5c99c|84cc6ab4e5a44ddd105fad0e05bba8ff' --include='*.html' --include='*.js' --include='*.css' .; then
@@ -133,13 +149,18 @@ if [[ ! -s "assets/docuworko-tools.js" || ! -s "assets/docuworko-tools.css" ]]; 
   exit 1
 fi
 
-required_root_files=(edit-pdf-online-redirect.html index.html 404.html favicon.svg og-image.png robots.txt sitemap.xml llms.txt site.webmanifest sw.js _headers .assetsignore)
+required_root_files=(edit-pdf-online-redirect.html index.html 404.html favicon.svg og-image.png robots.txt sitemap.xml llms.txt site.webmanifest sw.js _headers .assetsignore ads.txt)
 for file in "${required_root_files[@]}"; do
   if [[ ! -s "$file" ]]; then
     echo "ERROR: Missing required root website file: $file"
     exit 1
   fi
 done
+
+if ! grep -qx 'google.com, pub-0162609664782344, DIRECT, f08c47fec0942fa0' ads.txt; then
+  echo "ERROR: ads.txt is missing the verified Google AdSense publisher declaration."
+  exit 1
+fi
 
 node scripts/check-links.cjs
 if grep -R -n -E 'https?://docuworko[.]com' --include='*.html' --exclude-dir=.git .; then
