@@ -1,6 +1,5 @@
 https://docuworko.online/
 https://docuworko.online/about/
-https://docuworko.online/privacy-policy/
 https://docuworko.online/redact-pdf/
 https://docuworko.online/sign-pdf/
 https://docuworko.online/fill-pdf-form/
@@ -35,3 +34,4 @@ https://docuworko.online/compare-pdfs/
 https://docuworko.online/pdf-chat/
 https://docuworko.online/contact/
 https://docuworko.online/terms/
+https://docuworko.online/privacy-policy/
