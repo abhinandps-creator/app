@@ -151,6 +151,9 @@ find . -type f -name '*.html' -not -path './.git/*' -exec sed -i \
 node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
 node scripts/enhance-redact-page.mjs
 
+# Keep the legacy privacy URL as a duplicate of the preferred privacy-policy URL.
+sed -i 's#https://docuworko[.]online/privacy/#https://docuworko.online/privacy-policy/#g' privacy/index.html
+
 # Publish the requested privacy-policy URL while retaining the legacy /privacy/ route.
 mkdir -p privacy-policy
 cp privacy/index.html privacy-policy/index.html
@@ -191,6 +194,7 @@ if ! grep -qx 'google.com, pub-0162609664782344, DIRECT, f08c47fec0942fa0' ads.t
 fi
 
 node scripts/check-links.cjs
+node scripts/validate-seo.cjs
 if grep -R -n -E 'https?://docuworko[.]com' --include='*.html' --exclude-dir=.git .; then
   echo "ERROR: A page still contains the retired .com canonical/social domain."
   exit 1
