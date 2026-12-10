@@ -53,8 +53,14 @@ for archive in "${archives[@]}"; do
   esac
 
   echo "Extracting $archive -> $destination/"
-  rm -rf "$destination"
-  mkdir -p "$destination"
+  # assets/ also contains the hand-maintained shared design stylesheet.
+  # Merge the release bundle so it cannot delete that required file.
+  if [[ "$archive" == "assets.zip" ]]; then
+    mkdir -p "$destination"
+  else
+    rm -rf "$destination"
+    mkdir -p "$destination"
+  fi
   unzip -oq "$archive" -d "$destination"
 done
 
@@ -175,7 +181,7 @@ for page in "${required_pages[@]}"; do
   fi
 done
 
-if [[ ! -s "assets/docuworko-tools.js" || ! -s "assets/docuworko-tools.css" ]]; then
+if [[ ! -s "assets/docuworko-tools.js" || ! -s "assets/docuworko-tools.css" || ! -s "assets/docuworko-design.css" ]]; then
   echo "ERROR: Required shared tool assets were not extracted."
   exit 1
 fi
