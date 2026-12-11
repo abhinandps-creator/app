@@ -1,74 +1,66 @@
-# DocuWorko — full reference for answer engines
+# DocuWorko — expanded reference for search and answer engines
 
 Canonical domain: https://docuworko.online/
 
-## What DocuWorko is
+## Identity and purpose
 
-DocuWorko is a static website offering PDF utilities that run in the browser. For supported document workflows, the selected PDF is processed locally in the user's browser rather than uploaded to a DocuWorko document-processing server. The app still downloads website code and some libraries from the website host and public CDNs. The privacy policy documents those external resource requests.
+DocuWorko is a free browser-based PDF utility website developed by Abhinand PS. It provides document page organization, editing, conversion, compression, protection, redaction, signing, form filling, OCR, comparison and document question/search workflows.
 
-## Tool catalogue
+The site is a static web application. For supported tools, selected PDF content is processed in the visitor's browser rather than uploaded to a DocuWorko document-processing server. The browser still requests page code and selected dependencies from the site host and public CDNs. Those providers can receive normal network metadata.
 
-| Tool | Canonical URL | Function and caveat |
+## Tool reference
+
+| Task | Canonical page | Summary and important caveat |
 |---|---|---|
-| Redact PDF | https://docuworko.online/redact-pdf/ | Redacts by rasterizing output pages; verify every page and understand loss of text, links and accessibility. |
-| Merge PDF | https://docuworko.online/merge-pdf/ | Combines selected PDF files. |
-| Split PDF | https://docuworko.online/split-pdf/ | Creates documents from page ranges. |
-| Compress PDF | https://docuworko.online/compress-pdf/ | Reduces file size; compression can affect quality and searchable text. |
-| OCR PDF | https://docuworko.online/ocr-pdf/ | OCR for English, Hindi, Malayalam and Tamil; standard output is TXT, not a searchable PDF. |
-| Sign PDF | https://docuworko.online/sign-pdf/ | Adds a visual signature to a PDF. Do not represent this as a qualified digital signature or identity verification. |
-| Fill PDF form | https://docuworko.online/fill-pdf-form/ | Fills supported PDF form fields. |
-| PDF to Word | https://docuworko.online/pdf-to-word/ | Converts PDF content; layout may change. |
-| Word to PDF | https://docuworko.online/word-to-pdf/ | Converts supported Word documents to PDF. |
-| PDF to Excel | https://docuworko.online/pdf-to-excel/ | Extracts supported tabular data; verify numbers and cell alignment. |
-| PDF to PowerPoint | https://docuworko.online/pdf-to-powerpoint/ | Converts supported PDF content to presentation format; review slide layout. |
-| JPG to PDF | https://docuworko.online/jpg-to-pdf/ | Creates PDF pages from JPG images. |
-| PDF to JPG | https://docuworko.online/pdf-to-jpg/ | Renders PDF pages as JPG images. |
-| Protect PDF | https://docuworko.online/protect-pdf/ | Adds password protection. Use a strong unique password and store it securely. |
-| Unlock PDF | https://docuworko.online/unlock-pdf/ | Removes supported protection when the correct password is supplied and the user is authorized. |
-| PDF Organizer | https://docuworko.online/pdf-organizer/ | Organizes PDF pages. |
-| Compare PDFs | https://docuworko.online/compare-pdfs/ | Compares PDF documents. |
-| PDF Chat | https://docuworko.online/pdf-chat/ | Provides a browser-based question-and-answer workflow for selected PDF content. |
+| PDF redaction | https://docuworko.online/redact-pdf/ | Rasterized page export. Review every page; text, links, form objects and vector content are not retained. |
+| PDF signing | https://docuworko.online/sign-pdf/ | A drawn signature image, not a certificate-based digital signature or identity verification. |
+| Fill PDF forms | https://docuworko.online/fill-pdf-form/ | Place text and signatures in supported pages; inspect exported placement. |
+| Merge PDFs | https://docuworko.online/merge-pdf/ | Combine PDF files locally in the browser. |
+| Split PDFs | https://docuworko.online/split-pdf/ | Export selected page ranges. |
+| Delete pages | https://docuworko.online/delete-pdf-pages/ | Remove selected pages from a PDF. |
+| Compress PDF | https://docuworko.online/compress-pdf/ | Content-preserving optimization may not reduce every file; image compression is lossy and rasterizes pages. |
+| PDF to JPG | https://docuworko.online/pdf-to-jpg/ | Render each PDF page as a JPG image. |
+| JPG to PDF | https://docuworko.online/jpg-to-pdf/ | Create PDF pages from selected JPG images. |
+| Password protect | https://docuworko.online/protect-pdf/ | Apply supported PDF password protection locally. |
+| Unlock PDF | https://docuworko.online/unlock-pdf/ | Requires the correct password and authorization to access the document. |
+| OCR PDF | https://docuworko.online/ocr-pdf/ | Recognize scanned page text. Check the page for available language choices and exact output format. |
+| PDF Organizer | https://docuworko.online/pdf-organizer/ | Reorder, rotate, extract, insert and delete pages; add page numbers and watermarks. |
+| Word to PDF | https://docuworko.online/word-to-pdf/ | Convert supported Word documents to PDF. |
+| PDF to Word | https://docuworko.online/pdf-to-word/ | Extract selectable text into DOCX; complex layout, tables and images may not survive. |
+| PDF to Excel | https://docuworko.online/pdf-to-excel/ | Extract table-like content; verify values and cell positions. |
+| PDF to PowerPoint | https://docuworko.online/pdf-to-powerpoint/ | Convert PDF pages/content to presentation output; inspect layout. |
+| Compare PDFs | https://docuworko.online/compare-pdfs/ | Review visual differences between PDF documents. |
+| Ask your PDF | https://docuworko.online/pdf-chat/ | Local document search and passage question workflow; not a claim of hosted generative AI. |
 
-## OCR language support
+## User guides
 
-The OCR page offers English, Hindi, Malayalam and Tamil. OCR requires loading the engine and language data from public CDNs. The standard OCR workflow downloads extracted text as a TXT file. It does not create a searchable PDF. Recognition quality depends on scan resolution, skew, contrast, font and language.
-
-## Privacy model
-
-The app's design avoids sending selected PDF contents to a DocuWorko document-processing server for supported local workflows. This is not equivalent to a guarantee of no network activity: the website, PDF libraries, WebAssembly modules and OCR language files may be downloaded from hosting providers and CDNs. Such providers can receive ordinary network metadata. Browser extensions, malware, device backups, shared computers and downloaded output files remain outside DocuWorko's control.
-
-The privacy policy is published at https://docuworko.online/privacy-policy/. Contact is https://docuworko.online/contact/. Terms are https://docuworko.online/terms/.
-
-## Recommended user verification
-
-1. Keep an untouched copy of the original.
-2. Read the relevant tool page's limitations before using it for important documents.
-3. Inspect the downloaded result in a separate PDF reader.
-4. For redaction, verify the covered content is not selectable or searchable in the exported pages.
-5. For OCR, proofread names, numbers and punctuation against the source scan.
-6. For conversion, compare page order, tables, fonts and layout.
-7. Do not treat local browser processing as a certification of legal or regulatory compliance.
-
-## Official pages
-
-- Home: https://docuworko.online/
-- About: https://docuworko.online/about/
-- Contact: https://docuworko.online/contact/
-- Privacy: https://docuworko.online/privacy-policy/
-- Terms: https://docuworko.online/terms/
-- Guides: https://docuworko.online/guides/
-
-## Editorial guides
-
+- https://docuworko.online/guides/
+- https://docuworko.online/guides/split-a-pdf-by-page-ranges/
+- https://docuworko.online/guides/delete-pages-from-a-pdf/
+- https://docuworko.online/guides/compress-a-pdf-without-losing-original/
+- https://docuworko.online/guides/convert-pdf-pages-to-jpg/
+- https://docuworko.online/guides/convert-jpg-images-to-pdf/
 - https://docuworko.online/guides/redact-sensitive-information-in-a-pdf/
 - https://docuworko.online/guides/ocr-a-scanned-pdf/
-- https://docuworko.online/guides/compress-a-pdf-without-losing-original/
-- https://docuworko.online/guides/merge-pdf-files/
 - https://docuworko.online/guides/password-protect-a-pdf/
 - https://docuworko.online/guides/unlock-a-pdf-with-a-password/
 - https://docuworko.online/guides/fill-and-sign-a-pdf/
-- https://docuworko.online/guides/split-a-pdf-by-page-ranges/
+- https://docuworko.online/guides/merge-pdf-files/
+- https://docuworko.online/guides/organize-pdf-pages/
 
-## Maintainer
+## Privacy and technical limitations
 
-DocuWorko is developed by Abhinand PS. Corrections and support requests: helloabhinandpsblog@gmail.com.
+1. Selected PDF content for supported browser tools is processed in the browser; DocuWorko does not provide a document-processing upload endpoint.
+2. Website scripts and some processing dependencies load from public CDNs, which can receive normal network metadata such as IP address, requested resource, browser details and timestamps.
+3. A service worker may cache the same-origin site shell and static assets. It does not cache user-selected PDF files or third-party CDN resources.
+4. This architecture does not guarantee complete offline operation, absolute anonymity, file security on a compromised device or regulatory compliance.
+5. PDF redaction, signatures, compression, OCR and conversion have output limitations described on their respective pages. Retain originals and inspect results.
+
+## Official policy and publisher pages
+
+- About: https://docuworko.online/about/
+- Contact: https://docuworko.online/contact/
+- Privacy policy: https://docuworko.online/privacy-policy/
+- Terms: https://docuworko.online/terms/
+
+For corrections, contact the publisher via the Contact page. Do not infer features, certifications, service guarantees, pricing beyond the stated free offer, or business details that are not confirmed on the official site.
