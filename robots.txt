@@ -1,14 +1,16 @@
-# Public content is available to search and answer-engine crawlers.
+# Public pages are crawlable by search and answer-engine retrieval bots.
+# Training crawlers are handled separately; allow/disallow choices are intentional.
+
 User-agent: *
 Allow: /
 
 User-agent: Googlebot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: Bingbot
 Allow: /
 
-User-agent: Bingbot
+User-agent: Google-Extended
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -35,9 +37,8 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-# Training crawlers are distinct from search/retrieval crawlers.
-# This site explicitly permits the listed crawlers above; review these
-# permissions periodically as crawler policies and user preferences evolve.
+# GPTBot is a training crawler, not required for search/retrieval visibility.
+# Keep this policy explicit; change only if the site owner opts in to training.
 User-agent: GPTBot
 Disallow: /
 
