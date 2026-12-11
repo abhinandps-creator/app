@@ -161,9 +161,13 @@ function walk(dir) {
       // Enable AdSense Auto ads on content pages only. Keep legal, contact,
       // error and redirect-only pages free of ad code.
       const relative = path.relative('.', file).split(path.sep).join('/');
+      // Keep ads off app/workspace screens and utility interfaces where ads
+      // could distract from file actions or appear beside private document work.
+      // AdSense remains installed on substantive informational/editorial pages.
       const noAds = new Set([
-        '404.html', 'privacy/index.html', 'contact/index.html',
-        'terms/index.html', 'edit-pdf-online-redirect.html'
+        'index.html', '404.html', 'privacy/index.html', 'privacy-policy/index.html',
+        'contact/index.html', 'terms/index.html', 'pdf-chat/index.html',
+        'edit-pdf-online-redirect.html'
       ]);
       const adsScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
       if (!noAds.has(relative) && !html.includes(adsScript)) {
@@ -248,6 +252,25 @@ done
 
 if ! grep -qx 'google.com, pub-0162609664782344, DIRECT, f08c47fec0942fa0' ads.txt; then
   echo "ERROR: ads.txt is missing the verified Google AdSense publisher declaration."
+  exit 1
+fi
+
+# Keep the AdSense review tag on useful content pages, but off the interactive
+# app shell, document-chat screen, legal pages and redirect/error endpoints.
+for page in index.html pdf-chat/index.html privacy/index.html privacy-policy/index.html contact/index.html terms/index.html 404.html; do
+  if grep -q 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' "$page"; then
+    echo "ERROR: AdSense code must not be injected into non-content/app/legal page: $page"
+    exit 1
+  fi
+done
+
+if ! grep -q 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' guides/index.html; then
+  echo "ERROR: AdSense verification code is missing from the substantive guides page."
+  exit 1
+fi
+
+if ! grep -q 'id="google-advertising-disclosure"' privacy-policy/index.html; then
+  echo "ERROR: Privacy policy is missing the Google advertising disclosure."
   exit 1
 fi
 
