@@ -99,6 +99,12 @@ const noScript = `<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${id}"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->`;
+function removeMarkedBlock(html, begin, finish) {
+  const a = html.indexOf(begin);
+  if (a < 0) return html;
+  const b = html.indexOf(finish, a);
+  return b < 0 ? html : html.slice(0, a) + html.slice(b + finish.length);
+}
 let updated = 0;
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -107,16 +113,13 @@ function walk(dir) {
     if (entry.isDirectory()) walk(file);
     else if (entry.isFile() && file.endsWith('.html')) {
       let html = fs.readFileSync(file, 'utf8');
-      // Remove the earlier incomplete gtag-style insertion, if present.
-      html = html.replace(/<!-- Google Tag Manager -->[\\s\\S]*?<!-- End Google Tag Manager -->/g, '');
-      // Remove any previous standard GTM snippets so each page has exactly one.
-      html = html.replace(/<script>\\(function\\(w,d,s,l,i\\)[\\s\\S]*?GTM-TJKZM8RZ[\\s\\S]*?<\\/script>/g, '');
-      html = html.replace(/<!-- Google Tag Manager \\(noscript\\) -->[\\s\\S]*?<!-- End Google Tag Manager \\(noscript\\) -->/g, '');
-      const head = html.match(/<head\\b[^>]*>/i);
+      html = removeMarkedBlock(html, '<!-- Google Tag Manager -->', '<!-- End Google Tag Manager -->');
+      html = removeMarkedBlock(html, '<!-- Google Tag Manager (noscript) -->', '<!-- End Google Tag Manager (noscript) -->');
+      const head = html.match(/<head\b[^>]*>/i);
       if (!head) throw new Error('Cannot install GTM: missing <head> in ' + file);
       const headAt = html.indexOf(head[0]) + head[0].length;
       html = html.slice(0, headAt) + '\\n' + script + html.slice(headAt);
-      const body = html.match(/<body\\b[^>]*>/i);
+      const body = html.match(/<body\b[^>]*>/i);
       if (body) {
         const bodyAt = html.indexOf(body[0]) + body[0].length;
         html = html.slice(0, bodyAt) + '\\n' + noScript + html.slice(bodyAt);
