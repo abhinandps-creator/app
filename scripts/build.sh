@@ -278,6 +278,12 @@ if ! grep -q 'id="google-advertising-disclosure"' privacy-policy/index.html; the
   exit 1
 fi
 
+node --check assets/docuworko-tools.js
+node scripts/check-inline-js.cjs
+if grep -Fq '<head>\\n' index.html; then
+  echo 'ERROR: index.html contains a literal escaped newline immediately after <head>.'
+  exit 1
+fi
 node scripts/check-links.cjs
 node scripts/validate-seo.cjs
 if grep -R -n -E 'https?://docuworko[.]com' --include='*.html' --exclude-dir=.git .; then
