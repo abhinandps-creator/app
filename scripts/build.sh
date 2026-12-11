@@ -170,7 +170,11 @@ function walk(dir) {
         'edit-pdf-online-redirect.html'
       ]);
       const adsScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-      if (!noAds.has(relative) && !html.includes(adsScript)) {
+      if (noAds.has(relative)) {
+        // Source ZIPs and root HTML may already contain the AdSense verification
+        // tag. Remove it from app, private-workflow, legal and utility routes.
+        html = html.replace(/<script\\b(?=[^>]*pagead\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js)[^>]*>\\s*<\\/script>/gi, '');
+      } else if (!html.includes(adsScript)) {
         const tag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344" crossorigin="anonymous"></script>';
         const headClose = html.toLowerCase().lastIndexOf('</head>');
         if (headClose < 0) throw new Error('Cannot add AdSense code; missing head close in ' + relative);
