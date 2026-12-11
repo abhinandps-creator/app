@@ -173,7 +173,7 @@ function walk(dir) {
       if (noAds.has(relative)) {
         // Source ZIPs and root HTML may already contain the AdSense verification
         // tag. Remove it from app, private-workflow, legal and utility routes.
-        html = html.replace(/<script\\b(?=[^>]*pagead\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js)[^>]*>\\s*<\\/script>/gi, '');
+        html = html.replace(new RegExp('<script[^>]*adsbygoogle[.]js[^>]*>[^<]*</script>', 'gi'), '');
       } else if (!html.includes(adsScript)) {
         const tag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344" crossorigin="anonymous"></script>';
         const headClose = html.toLowerCase().lastIndexOf('</head>');
