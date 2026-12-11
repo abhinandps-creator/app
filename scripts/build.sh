@@ -81,21 +81,24 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">O
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
-# Install the Google Tag Manager container on all published HTML pages.
-# The deployment extracts ZIP page bundles first, so inject the tag after extraction.
+# Install the standard Google Tag Manager container snippet on every published HTML page.
+# Page ZIPs are extracted above, so this runs after extraction on every build.
 node <<'NODE'
 const fs = require('fs');
 const path = require('path');
 const skip = new Set(['.git', 'node_modules']);
-const containerId = 'GTM-TJKZM8RZ';
-const snippet = `<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=${containerId}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){window.dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+const id = 'GTM-TJKZM8RZ';
+const script = `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${id}');</script>
 <!-- End Google Tag Manager -->`;
+const noScript = `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${id}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->`;
 let updated = 0;
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -104,18 +107,27 @@ function walk(dir) {
     if (entry.isDirectory()) walk(file);
     else if (entry.isFile() && file.endsWith('.html')) {
       let html = fs.readFileSync(file, 'utf8');
-      if (html.includes('googletagmanager.com/gtm.js?id=' + containerId)) continue;
-      const headOpen = html.match(/<head\b[^>]*>/i);
-      if (!headOpen) throw new Error('Cannot install Google Tag Manager; missing <head> in ' + file);
-      const insertAt = html.indexOf(headOpen[0]) + headOpen[0].length;
-      html = html.slice(0, insertAt) + '\\n' + snippet + '\\n' + html.slice(insertAt);
+      // Remove the earlier incomplete gtag-style insertion, if present.
+      html = html.replace(/<!-- Google Tag Manager -->[\\s\\S]*?<!-- End Google Tag Manager -->/g, '');
+      // Remove any previous standard GTM snippets so each page has exactly one.
+      html = html.replace(/<script>\\(function\\(w,d,s,l,i\\)[\\s\\S]*?GTM-TJKZM8RZ[\\s\\S]*?<\\/script>/g, '');
+      html = html.replace(/<!-- Google Tag Manager \\(noscript\\) -->[\\s\\S]*?<!-- End Google Tag Manager \\(noscript\\) -->/g, '');
+      const head = html.match(/<head\\b[^>]*>/i);
+      if (!head) throw new Error('Cannot install GTM: missing <head> in ' + file);
+      const headAt = html.indexOf(head[0]) + head[0].length;
+      html = html.slice(0, headAt) + '\\n' + script + html.slice(headAt);
+      const body = html.match(/<body\\b[^>]*>/i);
+      if (body) {
+        const bodyAt = html.indexOf(body[0]) + body[0].length;
+        html = html.slice(0, bodyAt) + '\\n' + noScript + html.slice(bodyAt);
+      }
       fs.writeFileSync(file, html);
       updated++;
     }
   }
 }
 walk('.');
-console.log('Installed Google Tag Manager ' + containerId + ' on ' + updated + ' HTML pages.');
+console.log('Installed standard Google Tag Manager ' + id + ' on ' + updated + ' HTML pages.');
 NODE
 
 # Apply server-rendered metadata, direct answers, comparison content and reserved ad zones after ZIP extraction.
