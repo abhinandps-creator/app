@@ -81,6 +81,43 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">O
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
+# Install the Google Tag Manager container on all published HTML pages.
+# The deployment extracts ZIP page bundles first, so inject the tag after extraction.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const skip = new Set(['.git', 'node_modules']);
+const containerId = 'GTM-TJKZM8RZ';
+const snippet = `<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=${containerId}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->`;
+let updated = 0;
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue;
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(file);
+    else if (entry.isFile() && file.endsWith('.html')) {
+      let html = fs.readFileSync(file, 'utf8');
+      if (html.includes('googletagmanager.com/gtm.js?id=' + containerId)) continue;
+      const headOpen = html.match(/<head\b[^>]*>/i);
+      if (!headOpen) throw new Error('Cannot install Google Tag Manager; missing <head> in ' + file);
+      const insertAt = html.indexOf(headOpen[0]) + headOpen[0].length;
+      html = html.slice(0, insertAt) + '\\n' + snippet + '\\n' + html.slice(insertAt);
+      fs.writeFileSync(file, html);
+      updated++;
+    }
+  }
+}
+walk('.');
+console.log('Installed Google Tag Manager ' + containerId + ' on ' + updated + ' HTML pages.');
+NODE
+
 # Apply server-rendered metadata, direct answers, comparison content and reserved ad zones after ZIP extraction.
 node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
 node scripts/enhance-redact-page.mjs
