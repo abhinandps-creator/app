@@ -237,6 +237,9 @@ cp privacy/index.html privacy-policy/index.html
 sed -i 's#https://docuworko[.]online/privacy/#https://docuworko.online/privacy-policy/#g; s#href="/privacy/"#href="/privacy-policy/"#g' privacy-policy/index.html
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i 's#href="/privacy/"#href="/privacy-policy/"#g' {} +
 
+# Regenerate the sitemap from canonical, indexable HTML routes after ZIP extraction and policy URL publishing.
+node scripts/generate-sitemap.mjs
+
 required_pages=(
   about contact privacy privacy-policy terms guides workspace
   edit-pdf-online redact-pdf sign-pdf fill-pdf-form merge-pdf
