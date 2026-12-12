@@ -371,7 +371,27 @@ input,select,textarea{width:auto;max-width:100%}
 </style>
 
 <link rel="stylesheet" href="/assets/docuworko-design.css">
-</head>
+<style>
+html.tool-embed .top,html.tool-embed .hero,html.tool-embed .tool-directory,html.tool-embed .seo,html.tool-embed .site-footer,html.tool-embed .dw-native-ad,html.tool-embed .tabs{display:none!important}
+html.tool-embed .workspace{margin:0 auto;border:0;border-radius:0;box-shadow:none}
+html.tool-embed .panel{display:none!important}
+html.tool-embed .panel.active{display:block!important}
+html.tool-embed #more .tool-guides{display:none!important}
+html.tool-embed #more .tool-guides:target{display:block!important}
+html.tool-embed .wrap{width:min(100% - 20px,1120px)}
+</style>
+<script>
+(function(){
+ const p=new URLSearchParams(location.search);
+ if(p.get('embed')!=='1')return;
+ document.documentElement.classList.add('tool-embed');
+ const requested=p.get('tool')||'redact';
+ const panel=requested==='merge'?'merge':(requested==='edit'||requested==='fill'?'fill':(requested==='more'?'more':'redact'));
+ const hash=decodeURIComponent(location.hash.slice(1));
+ const css='.tool-embed #'+panel+'{display:block!important}'+(panel==='more'&&hash?'.tool-embed #more .tool-guides#'+CSS.escape(hash)+'{display:block!important}':'');
+ const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
+})();
+</script></head>
 <body>\n<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJKZM8RZ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
