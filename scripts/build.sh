@@ -69,17 +69,20 @@ cp "edit-pdf-online-redirect.html" "edit-pdf-online/index.html"
 
 # These SEO landing pages are extracted from ZIPs; keep their primary action
 # pointed at the exact workspace panel after every extraction/build.
-sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=redact#redact">Open DocuWorko</a>|g' redact-pdf/index.html
-sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=edit#fill">Open DocuWorko</a>|g' sign-pdf/index.html fill-pdf-form/index.html
-sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=merge#merge">Open DocuWorko</a>|g' merge-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#split">Open this tool</a>|g' split-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#delete">Open this tool</a>|g' delete-pdf-pages/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#compress">Open this tool</a>|g' compress-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#pdf-to-jpg">Open this tool</a>|g' pdf-to-jpg/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#jpg-to-pdf">Open this tool</a>|g' jpg-to-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">Open this tool</a>|g' protect-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/workspace/?tool=redact#redact">Open DocuWorko</a>|g' redact-pdf/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/workspace/?tool=edit#fill">Open DocuWorko</a>|g' sign-pdf/index.html fill-pdf-form/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/workspace/?tool=merge#merge">Open DocuWorko</a>|g' merge-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#split">Open this tool</a>|g' split-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#delete">Open this tool</a>|g' delete-pdf-pages/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#compress">Open this tool</a>|g' compress-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#pdf-to-jpg">Open this tool</a>|g' pdf-to-jpg/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#jpg-to-pdf">Open this tool</a>|g' jpg-to-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#secure">Open this tool</a>|g' protect-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
+
+# Reapply homepage/tool route copy and editorial documentation after ZIP extraction.
+node scripts/apply-directory-refactor.mjs
 
 # Install the standard Google Tag Manager container snippet on every published HTML page.
 # Page ZIPs are extracted above, so this runs after extraction on every build.
@@ -165,7 +168,7 @@ function walk(dir) {
       // could distract from file actions or appear beside private document work.
       // AdSense remains installed on substantive informational/editorial pages.
       const noAds = new Set([
-        'index.html', '404.html', 'privacy/index.html', 'privacy-policy/index.html',
+        'index.html', 'workspace/index.html', '404.html', 'privacy/index.html', 'privacy-policy/index.html',
         'contact/index.html', 'terms/index.html', 'pdf-chat/index.html',
         'edit-pdf-online-redirect.html'
       ]);
@@ -261,7 +264,7 @@ fi
 
 # Keep the AdSense review tag on useful content pages, but off the interactive
 # app shell, document-chat screen, legal pages and redirect/error endpoints.
-for page in index.html pdf-chat/index.html privacy/index.html privacy-policy/index.html contact/index.html terms/index.html 404.html; do
+for page in index.html workspace/index.html pdf-chat/index.html privacy/index.html privacy-policy/index.html contact/index.html terms/index.html 404.html; do
   if grep -q 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' "$page"; then
     echo "ERROR: AdSense code must not be injected into non-content/app/legal page: $page"
     exit 1
