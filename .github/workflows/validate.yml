@@ -3,6 +3,8 @@ name: Validate and publish DocuWorko pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,10 +25,11 @@ jobs:
       - name: Extract and validate every page
         run: bash scripts/build.sh
       - name: Commit extracted static pages for Workers builds
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html 404.html edit-pdf-online-redirect.html about contact privacy terms guides assets \
+          git add -A index.html 404.html edit-pdf-online-redirect.html sitemap.xml site-pages.txt about contact privacy privacy-policy terms guides workspace assets \
             edit-pdf-online redact-pdf sign-pdf fill-pdf-form merge-pdf \
             split-pdf delete-pdf-pages compress-pdf pdf-to-jpg jpg-to-pdf \
             protect-pdf unlock-pdf ocr-pdf pdf-organizer word-to-pdf \

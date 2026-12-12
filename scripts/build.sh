@@ -44,6 +44,13 @@ for archive in "${required_archives[@]}"; do
   unzip -tq "$archive"
 done
 
+if [[ ! -s "guides/index.html" ]]; then
+  echo "ERROR: The curated /guides/ directory index is missing from the repository."
+  exit 1
+fi
+GUIDES_INDEX_TEMPLATE="$(mktemp)"
+cp "guides/index.html" "$GUIDES_INDEX_TEMPLATE"
+
 # Extract each release archive to the matching public URL directory.
 for archive in "${archives[@]}"; do
   case "$archive" in
@@ -53,9 +60,9 @@ for archive in "${archives[@]}"; do
   esac
 
   echo "Extracting $archive -> $destination/"
-  # assets/ also contains the hand-maintained shared design stylesheet.
-  # Merge the release bundle so it cannot delete that required file.
-  if [[ "$archive" == "assets.zip" ]]; then
+  # assets/ contains the hand-maintained shared stylesheet; guides/ contains
+  # the curated guide directory index. Merge these bundles so neither is deleted.
+  if [[ "$archive" == "assets.zip" || "$archive" == "guides.zip" ]]; then
     mkdir -p "$destination"
   else
     rm -rf "$destination"
@@ -64,22 +71,30 @@ for archive in "${archives[@]}"; do
   unzip -oq "$archive" -d "$destination"
 done
 
+# The guides release archive may contain its own index; restore the curated
+# canonical /guides/ directory page so the landing route remains indexable.
+cp "$GUIDES_INDEX_TEMPLATE" "guides/index.html"
+rm -f "$GUIDES_INDEX_TEMPLATE"
+
 # Publish tool routes as direct entries to their working in-browser panels.
 cp "edit-pdf-online-redirect.html" "edit-pdf-online/index.html"
 
 # These SEO landing pages are extracted from ZIPs; keep their primary action
 # pointed at the exact workspace panel after every extraction/build.
-sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=redact#redact">Open DocuWorko</a>|g' redact-pdf/index.html
-sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=edit#fill">Open DocuWorko</a>|g' sign-pdf/index.html fill-pdf-form/index.html
-sed -i 's|href="/">Open DocuWorko</a>|href="/?tool=merge#merge">Open DocuWorko</a>|g' merge-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#split">Open this tool</a>|g' split-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#delete">Open this tool</a>|g' delete-pdf-pages/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#compress">Open this tool</a>|g' compress-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#pdf-to-jpg">Open this tool</a>|g' pdf-to-jpg/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#jpg-to-pdf">Open this tool</a>|g' jpg-to-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">Open this tool</a>|g' protect-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
-sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/workspace/?tool=redact#redact">Open DocuWorko</a>|g' redact-pdf/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/workspace/?tool=edit#fill">Open DocuWorko</a>|g' sign-pdf/index.html fill-pdf-form/index.html
+sed -i 's|href="/">Open DocuWorko</a>|href="/workspace/?tool=merge#merge">Open DocuWorko</a>|g' merge-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#split">Open this tool</a>|g' split-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#delete">Open this tool</a>|g' delete-pdf-pages/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#compress">Open this tool</a>|g' compress-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#pdf-to-jpg">Open this tool</a>|g' pdf-to-jpg/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#jpg-to-pdf">Open this tool</a>|g' jpg-to-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#secure">Open this tool</a>|g' protect-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
+sed -i 's|href="/workspace/?tool=more#more">Open this tool</a>|href="/workspace/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
+
+# Reapply homepage/tool route copy and editorial documentation after ZIP extraction.
+node scripts/apply-directory-refactor.mjs
 
 # Install the standard Google Tag Manager container snippet on every published HTML page.
 # Page ZIPs are extracted above, so this runs after extraction on every build.
@@ -118,7 +133,7 @@ function walk(dir) {
       const head = html.match(/<head\b[^>]*>/i);
       if (!head) throw new Error('Cannot install GTM: missing <head> in ' + file);
       const headAt = html.indexOf(head[0]) + head[0].length;
-      html = html.slice(0, headAt) + '\\n' + script + html.slice(headAt);
+      html = html.slice(0, headAt) + '\n' + script + html.slice(headAt);
       const body = html.match(/<body\b[^>]*>/i);
       if (body) {
         const bodyAt = html.indexOf(body[0]) + body[0].length;
@@ -133,7 +148,7 @@ walk('.');
 console.log('Installed standard Google Tag Manager ' + id + ' on ' + updated + ' HTML pages.');
 NODE
 
-# Apply server-rendered metadata, direct answers, comparison content and reserved ad zones after ZIP extraction.
+# Apply server-rendered metadata, direct answers and comparison content after ZIP extraction.
 node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
 node scripts/enhance-redact-page.mjs
 
@@ -165,9 +180,16 @@ function walk(dir) {
       // could distract from file actions or appear beside private document work.
       // AdSense remains installed on substantive informational/editorial pages.
       const noAds = new Set([
-        'index.html', '404.html', 'privacy/index.html', 'privacy-policy/index.html',
-        'contact/index.html', 'terms/index.html', 'pdf-chat/index.html',
-        'edit-pdf-online-redirect.html'
+        'index.html', 'workspace/index.html', '404.html',
+        'privacy/index.html', 'privacy-policy/index.html', 'contact/index.html', 'terms/index.html',
+        'pdf-chat/index.html', 'edit-pdf-online-redirect.html',
+        'edit-pdf-online/index.html', 'redact-pdf/index.html', 'sign-pdf/index.html',
+        'fill-pdf-form/index.html', 'merge-pdf/index.html', 'split-pdf/index.html',
+        'delete-pdf-pages/index.html', 'compress-pdf/index.html', 'pdf-to-jpg/index.html',
+        'jpg-to-pdf/index.html', 'protect-pdf/index.html', 'unlock-pdf/index.html',
+        'ocr-pdf/index.html', 'pdf-organizer/index.html', 'word-to-pdf/index.html',
+        'pdf-to-word/index.html', 'pdf-to-excel/index.html', 'pdf-to-powerpoint/index.html',
+        'compare-pdfs/index.html'
       ]);
       const adsScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
       if (noAds.has(relative)) {
@@ -193,7 +215,7 @@ if (fs.existsSync(privacyPath)) {
   let privacy = fs.readFileSync(privacyPath, 'utf8');
   const marker = 'id="google-advertising-disclosure"';
   if (!privacy.includes(marker)) {
-    const disclosure = '<h2 id="google-advertising-disclosure">7. Advertising, cookies and Google services</h2><p>DocuWorko includes Google AdSense code for publisher site verification and may display advertisements if the site is approved and advertising is enabled. When Google ads are served, Google and its advertising partners may use cookies, web beacons, IP addresses and other identifiers to collect or receive information from this website and other websites or apps. They may use this information to provide, measure and personalize advertising, subject to your choices and applicable law. Third parties, including Google, may place and read cookies in your browser or use web beacons and IP addresses as a result of ad serving.</p><p>Learn <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">how Google uses data when you use partner sites or apps</a>. You can review or change Google ad personalization settings at <a href="https://adssettings.google.com/" rel="noopener noreferrer">Google Ads Settings</a>. Your browser also provides controls to block or delete cookies; blocking cookies may affect some website features and advertising.</p><p>Where required, advertising consent choices for visitors in the European Economic Area, the United Kingdom and Switzerland must be collected through a Google-certified consent management platform before relevant ads are served. The advertising providers may process information under their own privacy policies.</p>';
+    const disclosure = '<h2 id="google-advertising-disclosure">7. Advertising, cookies and Google services</h2><p>DocuWorko includes Google AdSense code for publisher site verification and may display advertisements if the site is approved and advertising is enabled. When Google ads are served, Google and its advertising partners may use cookies, including the DoubleClick advertising cookie, web beacons, IP addresses and other identifiers to collect or receive information from this website and other websites or apps. They may use this information to provide, measure and personalize advertising, subject to your choices and applicable law. Third parties, including Google, may place and read cookies in your browser or use web beacons and IP addresses as a result of ad serving.</p><p>Learn <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">how Google uses data when you use partner sites or apps</a>. You can review or change Google ad personalization settings at <a href="https://adssettings.google.com/" rel="noopener noreferrer">Google Ads Settings</a>. Your browser also provides controls to block or delete cookies; blocking cookies may affect some website features and advertising.</p><p>Where required, advertising consent choices for visitors in the European Economic Area, the United Kingdom and Switzerland must be collected through a Google-certified consent management platform before relevant ads are served. The advertising providers may process information under their own privacy policies.</p>';
     if (!privacy.includes('</section></main>')) {
       throw new Error('Could not locate the privacy policy insertion point.');
     }
@@ -226,8 +248,11 @@ cp privacy/index.html privacy-policy/index.html
 sed -i 's#https://docuworko[.]online/privacy/#https://docuworko.online/privacy-policy/#g; s#href="/privacy/"#href="/privacy-policy/"#g' privacy-policy/index.html
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i 's#href="/privacy/"#href="/privacy-policy/"#g' {} +
 
+# Regenerate the sitemap from canonical, indexable HTML routes after ZIP extraction and policy URL publishing.
+node scripts/generate-sitemap.mjs
+
 required_pages=(
-  about contact privacy privacy-policy terms guides
+  about contact privacy privacy-policy terms guides workspace
   edit-pdf-online redact-pdf sign-pdf fill-pdf-form merge-pdf
   split-pdf delete-pdf-pages compress-pdf pdf-to-jpg jpg-to-pdf
   protect-pdf unlock-pdf ocr-pdf pdf-organizer word-to-pdf
@@ -261,7 +286,7 @@ fi
 
 # Keep the AdSense review tag on useful content pages, but off the interactive
 # app shell, document-chat screen, legal pages and redirect/error endpoints.
-for page in index.html pdf-chat/index.html privacy/index.html privacy-policy/index.html contact/index.html terms/index.html 404.html; do
+for page in index.html workspace/index.html pdf-chat/index.html privacy/index.html privacy-policy/index.html contact/index.html terms/index.html 404.html edit-pdf-online/index.html redact-pdf/index.html sign-pdf/index.html fill-pdf-form/index.html merge-pdf/index.html split-pdf/index.html delete-pdf-pages/index.html compress-pdf/index.html pdf-to-jpg/index.html jpg-to-pdf/index.html protect-pdf/index.html unlock-pdf/index.html ocr-pdf/index.html pdf-organizer/index.html word-to-pdf/index.html pdf-to-word/index.html pdf-to-excel/index.html pdf-to-powerpoint/index.html compare-pdfs/index.html; do
   if grep -q 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' "$page"; then
     echo "ERROR: AdSense code must not be injected into non-content/app/legal page: $page"
     exit 1
