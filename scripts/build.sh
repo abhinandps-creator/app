@@ -148,10 +148,9 @@ walk('.');
 console.log('Installed standard Google Tag Manager ' + id + ' on ' + updated + ' HTML pages.');
 NODE
 
-# Apply server-rendered metadata, direct answers, comparison content and reserved ad zones after ZIP extraction.
+# Apply server-rendered metadata, direct answers and comparison content after ZIP extraction.
 node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
 node scripts/enhance-redact-page.mjs
-node scripts/generate-sitemap.mjs
 
 # Advertising scripts are intentionally not injected during builds.
 
