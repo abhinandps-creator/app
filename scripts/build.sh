@@ -148,7 +148,7 @@ function walk(dir) {
     else if (entry.isFile() && file.endsWith('.html')) {
       let html = fs.readFileSync(file, 'utf8');
       html = html.replace(/(<head\b[^>]*>)([\s\S]*?)(<\/head>)/i, (all, open, head, close) =>
-        open + head.replace(/\\\\n/g, '') + close
+        open + head.replace(/\\n/g, '') + close
       );
       fs.writeFileSync(file, html);
       cleaned++;
