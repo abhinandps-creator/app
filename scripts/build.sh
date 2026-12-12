@@ -168,9 +168,16 @@ function walk(dir) {
       // could distract from file actions or appear beside private document work.
       // AdSense remains installed on substantive informational/editorial pages.
       const noAds = new Set([
-        'index.html', 'workspace/index.html', '404.html', 'privacy/index.html', 'privacy-policy/index.html',
-        'contact/index.html', 'terms/index.html', 'pdf-chat/index.html',
-        'edit-pdf-online-redirect.html'
+        'index.html', 'workspace/index.html', '404.html',
+        'privacy/index.html', 'privacy-policy/index.html', 'contact/index.html', 'terms/index.html',
+        'pdf-chat/index.html', 'edit-pdf-online-redirect.html',
+        'edit-pdf-online/index.html', 'redact-pdf/index.html', 'sign-pdf/index.html',
+        'fill-pdf-form/index.html', 'merge-pdf/index.html', 'split-pdf/index.html',
+        'delete-pdf-pages/index.html', 'compress-pdf/index.html', 'pdf-to-jpg/index.html',
+        'jpg-to-pdf/index.html', 'protect-pdf/index.html', 'unlock-pdf/index.html',
+        'ocr-pdf/index.html', 'pdf-organizer/index.html', 'word-to-pdf/index.html',
+        'pdf-to-word/index.html', 'pdf-to-excel/index.html', 'pdf-to-powerpoint/index.html',
+        'compare-pdfs/index.html'
       ]);
       const adsScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
       if (noAds.has(relative)) {
@@ -230,7 +237,7 @@ sed -i 's#https://docuworko[.]online/privacy/#https://docuworko.online/privacy-p
 find . -type f -name '*.html' -not -path './.git/*' -exec sed -i 's#href="/privacy/"#href="/privacy-policy/"#g' {} +
 
 required_pages=(
-  about contact privacy privacy-policy terms guides
+  about contact privacy privacy-policy terms guides workspace
   edit-pdf-online redact-pdf sign-pdf fill-pdf-form merge-pdf
   split-pdf delete-pdf-pages compress-pdf pdf-to-jpg jpg-to-pdf
   protect-pdf unlock-pdf ocr-pdf pdf-organizer word-to-pdf
@@ -264,7 +271,7 @@ fi
 
 # Keep the AdSense review tag on useful content pages, but off the interactive
 # app shell, document-chat screen, legal pages and redirect/error endpoints.
-for page in index.html workspace/index.html pdf-chat/index.html privacy/index.html privacy-policy/index.html contact/index.html terms/index.html 404.html; do
+for page in index.html workspace/index.html pdf-chat/index.html privacy/index.html privacy-policy/index.html contact/index.html terms/index.html 404.html edit-pdf-online/index.html redact-pdf/index.html sign-pdf/index.html fill-pdf-form/index.html merge-pdf/index.html split-pdf/index.html delete-pdf-pages/index.html compress-pdf/index.html pdf-to-jpg/index.html jpg-to-pdf/index.html protect-pdf/index.html unlock-pdf/index.html ocr-pdf/index.html pdf-organizer/index.html word-to-pdf/index.html pdf-to-word/index.html pdf-to-excel/index.html pdf-to-powerpoint/index.html compare-pdfs/index.html; do
   if grep -q 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' "$page"; then
     echo "ERROR: AdSense code must not be injected into non-content/app/legal page: $page"
     exit 1
