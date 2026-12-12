@@ -81,6 +81,47 @@ sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#secure">O
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more\&mode=unlock#secure">Open this tool</a>|g' unlock-pdf/index.html
 sed -i 's|href="/?tool=more#more">Open this tool</a>|href="/?tool=more#ocr">Open this tool</a>|g' ocr-pdf/index.html
 
+# Install the Ko-fi floating support widget on every published HTML page.
+# Runs after archive extraction, so all site routes inherit the widget.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const skip = new Set(['.git', 'node_modules', 'zeroupload']);
+const begin = '<!-- Ko-fi floating support widget -->';
+const end = '<!-- End Ko-fi floating support widget -->';
+const snippet = begin + String.fromCharCode(10) + `<script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+<script>
+  kofiWidgetOverlay.draw('helloabhinandps', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Support me',
+    'floating-chat.donateButton.background-color': '#fcbf47',
+    'floating-chat.donateButton.text-color': '#323842'
+  });
+</script>` + String.fromCharCode(10) + end;
+let updated = 0;
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue;
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(file);
+    else if (entry.isFile() && file.endsWith('.html')) {
+      let html = fs.readFileSync(file, 'utf8');
+      const a = html.indexOf(begin);
+      if (a >= 0) {
+        const b = html.indexOf(end, a);
+        if (b >= 0) html = html.slice(0, a) + html.slice(b + end.length);
+      }
+      const close = html.toLowerCase().lastIndexOf('</body>');
+      if (close < 0) throw new Error('Cannot install Ko-fi widget: missing </body> in ' + file);
+      html = html.slice(0, close) + snippet + String.fromCharCode(10) + html.slice(close);
+      fs.writeFileSync(file, html);
+      updated++;
+    }
+  }
+}
+walk('.');
+console.log('Installed Ko-fi floating support widget on ' + updated + ' HTML pages.');
+NODE
 # Install the standard Google Tag Manager container snippet on every published HTML page.
 # Page ZIPs are extracted above, so this runs after extraction on every build.
 node <<'NODE'
