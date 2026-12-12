@@ -44,6 +44,13 @@ for archive in "${required_archives[@]}"; do
   unzip -tq "$archive"
 done
 
+if [[ ! -s "guides/index.html" ]]; then
+  echo "ERROR: The curated /guides/ directory index is missing from the repository."
+  exit 1
+fi
+GUIDES_INDEX_TEMPLATE="$(mktemp)"
+cp "guides/index.html" "$GUIDES_INDEX_TEMPLATE"
+
 # Extract each release archive to the matching public URL directory.
 for archive in "${archives[@]}"; do
   case "$archive" in
@@ -63,6 +70,11 @@ for archive in "${archives[@]}"; do
   fi
   unzip -oq "$archive" -d "$destination"
 done
+
+# The guides release archive may contain its own index; restore the curated
+# canonical /guides/ directory page so the landing route remains indexable.
+cp "$GUIDES_INDEX_TEMPLATE" "guides/index.html"
+rm -f "$GUIDES_INDEX_TEMPLATE"
 
 # Publish tool routes as direct entries to their working in-browser panels.
 cp "edit-pdf-online-redirect.html" "edit-pdf-online/index.html"
