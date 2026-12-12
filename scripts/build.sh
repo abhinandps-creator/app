@@ -121,7 +121,7 @@ function walk(dir) {
       const head = html.match(/<head\b[^>]*>/i);
       if (!head) throw new Error('Cannot install GTM: missing <head> in ' + file);
       const headAt = html.indexOf(head[0]) + head[0].length;
-      html = html.slice(0, headAt) + '\\n' + script + html.slice(headAt);
+      html = html.slice(0, headAt) + '\n' + script + html.slice(headAt);
       const body = html.match(/<body\b[^>]*>/i);
       if (body) {
         const bodyAt = html.indexOf(body[0]) + body[0].length;
@@ -139,6 +139,7 @@ NODE
 # Apply server-rendered metadata, direct answers, comparison content and reserved ad zones after ZIP extraction.
 node scripts/seo-metadata.mjs redact-pdf/index.html templates/redact-pdf-seo.json
 node scripts/enhance-redact-page.mjs
+node scripts/generate-sitemap.mjs
 
 # Advertising scripts are intentionally not injected during builds.
 
