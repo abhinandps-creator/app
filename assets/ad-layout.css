@@ -1,0 +1,19 @@
+/* Reserve a predictable footprint for future ad placements. Keep ad areas away from file controls. */
+.dw-ad-slot,.ad-slot,.ad-container,[data-ad-slot]{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-height:280px;
+  margin:28px auto;
+  padding:0;
+  clear:both;
+  contain:layout paint;
+}
+.dw-ad-slot ins.adsbygoogle,.ad-slot ins.adsbygoogle{
+  display:block;
+  min-height:250px;
+}
+@media(max-width:640px){
+  .dw-ad-slot,.ad-slot,.ad-container,[data-ad-slot]{min-height:250px;margin:22px auto}
+}
