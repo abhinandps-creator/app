@@ -53,9 +53,9 @@ for archive in "${archives[@]}"; do
   esac
 
   echo "Extracting $archive -> $destination/"
-  # assets/ also contains the hand-maintained shared design stylesheet.
-  # Merge the release bundle so it cannot delete that required file.
-  if [[ "$archive" == "assets.zip" ]]; then
+  # assets/ contains the hand-maintained shared stylesheet; guides/ contains
+  # the curated guide directory index. Merge these bundles so neither is deleted.
+  if [[ "$archive" == "assets.zip" || "$archive" == "guides.zip" ]]; then
     mkdir -p "$destination"
   else
     rm -rf "$destination"
