@@ -44,7 +44,7 @@ function walk(dir) {
 walk(ROOT);
 const urls = [...routes.keys()].sort();
 if (!urls.includes(ORIGIN + "/")) throw new Error("Sitemap generation failed: homepage canonical route is missing.");
-if (!urls.some(url => new URL(url).pathname.replace(/\\/+$/, "") === "/guides")) throw new Error("Sitemap generation failed: /guides/ canonical route is missing.");
+if (!urls.some(url => ["/guides", "/guides/"].includes(new URL(url).pathname))) throw new Error("Sitemap generation failed: /guides/ canonical route is missing.");
 const lastmod = new Date().toISOString().slice(0, 10);
 const body = urls.map(loc => "  <url>\n    <loc>" + escapeXml(loc) + "</loc>\n    <lastmod>" + lastmod + "</lastmod>\n  </url>").join("\n");
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
