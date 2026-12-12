@@ -318,3 +318,38 @@ if grep -R -n -E 'https?://docuworko[.]com' --include='*.html' --exclude-dir=.gi
 fi
 
 echo "DocuWorko build check passed: all archives, page entry points, shared assets and Wrangler configuration are valid."
+
+# Final site-wide cleanup: remove visible escaped newline tokens from HTML text nodes.
+# Keep script/style/code contents and all markup/attributes unchanged.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const skip = new Set(['.git', 'node_modules', 'zeroupload']);
+let cleanedFiles = 0;
+let removedTokens = 0;
+function cleanTextNodes(html) {
+  return html.replace(/(<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|<pre\b[\s\S]*?<\/pre\s*>|<code\b[\s\S]*?<\/code\s*>|<!--[\s\S]*?-->|<[^>]*>|[^<]+)/gi, token => {
+    if (token.startsWith('<')) return token;
+    const next = token.replace(/\\n/g, '');
+    if (next !== token) removedTokens += (token.match(/\\n/g) || []).length;
+    return next;
+  });
+}
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+    if (skip.has(entry.name)) continue;
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(file);
+    else if (entry.isFile() && file.endsWith('.html')) {
+      const oldHtml = fs.readFileSync(file, 'utf8');
+      const newHtml = cleanTextNodes(oldHtml);
+      if (newHtml !== oldHtml) {
+        fs.writeFileSync(file, newHtml);
+        cleanedFiles++;
+      }
+    }
+  }
+}
+walk('.');
+console.log('Site-wide HTML text cleanup: ' + removedTokens + ' escaped newline token(s) removed from ' + cleanedFiles + ' file(s).');
+NODE
